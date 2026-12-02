@@ -22,6 +22,7 @@
     <li>LazyFridayStudio.UIRethemed.Core</li>
     <li>LazyFridayStudio.UIRethemed.Work</li>
     <li>LazyFridayStudio.UIRethemed.Schedule</li>
+    <li>LazyFridayStudio.UIRethemed.Assign</li>
   </loadAfter>
   <incompatibleWith>
     <li>cruesoe.vanillauiplus</li>
@@ -40,7 +41,9 @@ Defaults
 Bill templates
 A small button beside the paste button on every workbench's bills tab saves the bench's bills as a named template. Load a template onto any bench, in this game or a later one: build up your tailoring list once and reuse it. Loaded bills are added after the bench's own. Each bill keeps its repeat mode and counts, ingredients, quality and hit point limits, ingredient radius, skill range and where it stores its products (matched by stockpile name). Bills a bench can't make are skipped and named.
 
-Works with the UI Rethemed mods: on UI Rethemed - Work and Schedule the default button sits beside the settings button on the title bar.
+Every default can be turned on or off on its own in the mod settings.
+
+Works with the UI Rethemed mods: on UI Rethemed - Work, Schedule and Assign the default button sits beside the settings button on the title bar, and the settings page uses the UI Rethemed look.
 
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 

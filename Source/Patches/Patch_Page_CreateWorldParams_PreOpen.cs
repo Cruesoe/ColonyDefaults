@@ -27,7 +27,7 @@ public static class Patch_Page_CreateWorldParams_PreOpen
         List<FactionDef> ___initialFactions)
     {
         WorldDefaults? defaults = ColonyDefaultsMod.Settings.worldDefaults;
-        if (!__state || !NewGameDefaults.Enabled || defaults == null)
+        if (!__state || !NewGameDefaults.WorldEnabled || defaults == null)
         {
             return;
         }

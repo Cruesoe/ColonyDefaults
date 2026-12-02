@@ -21,7 +21,7 @@ public static class Patch_Page_CreateWorldParams_DoWindowContents
         float ___pollution,
         List<FactionDef> ___factions)
     {
-        if (!NewGameDefaults.Enabled)
+        if (!NewGameDefaults.WorldEnabled)
         {
             return;
         }

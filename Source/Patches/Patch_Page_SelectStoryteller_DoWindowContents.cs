@@ -10,7 +10,7 @@ public static class Patch_Page_SelectStoryteller_DoWindowContents
 {
     public static void Postfix(Rect rect, StorytellerDef ___storyteller, DifficultyDef ___difficulty, Difficulty ___difficultyValues)
     {
-        if (!NewGameDefaults.Enabled)
+        if (!NewGameDefaults.StorytellerEnabled)
         {
             return;
         }

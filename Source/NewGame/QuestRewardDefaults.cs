@@ -11,6 +11,8 @@ public static class QuestRewardDefaults
     private const float ButtonWidth = 160f;
     private const float ButtonHeight = 32f;
 
+    public static bool Enabled => ColonyDefaultsMod.Settings.applyQuestRewardDefaults;
+
     public static bool IsSet => ColonyDefaultsMod.Settings.defaultGoodwillRewards.Count > 0
         || ColonyDefaultsMod.Settings.defaultRoyalFavorRewards.Count > 0;
 
@@ -47,7 +49,7 @@ public static class QuestRewardDefaults
 
     public static void Apply(Faction faction)
     {
-        if (faction.def == null)
+        if (!Enabled || faction.def == null)
         {
             return;
         }
@@ -73,6 +75,11 @@ public static class QuestRewardDefaults
 
     public static void DrawSaveButton(Rect inRect)
     {
+        if (!Enabled)
+        {
+            return;
+        }
+
         Rect button = new Rect(inRect.xMax - ButtonWidth, inRect.y + 4f, ButtonWidth, ButtonHeight);
         TooltipHandler.TipRegion(button, Texts.SetQuestRewardDefaultsTip);
         if (Widgets.ButtonText(button, Texts.SetAsDefault))

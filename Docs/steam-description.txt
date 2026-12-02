@@ -31,13 +31,14 @@ Every new colony starts the same way: pick the storyteller, set up the world, fi
 
 [h2]Settings[/h2]
 [list]
-[*][b]New game defaults[/b]: turn the Set as default buttons on or off, and clear the saved storyteller, world and quest reward defaults.
-[*][b]New colonists[/b]: turn each colonist default on or off, and clear the colonist and slave defaults.
-[*][b]Bill templates[/b]: turn the templates button on or off, and delete saved templates.
+[*][b]Every default has its own switch[/b]: storyteller, world generation, quest rewards, schedule, work priorities, assignments and bill templates. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
+[*][b]Clear[/b]: forget any saved default, including the separate slave defaults.
+[*][b]Bill templates[/b]: delete saved templates.
+[*]The settings page takes on the UI Rethemed look when UI Rethemed - Core is active.
 [/list]
 
 [h2]Compatibility[/h2]
-Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url] mods: on UI Rethemed - Work and UI Rethemed - Schedule the default button sits beside the settings button on the title bar. Works with Better Workbench Management.
+Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url] mods: on UI Rethemed - Work, Schedule and Assign the default button sits beside the settings button on the title bar, and the settings page uses the UI Rethemed look. Works with Better Workbench Management.
 Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and bill-saving mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 

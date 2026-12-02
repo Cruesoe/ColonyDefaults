@@ -12,7 +12,7 @@ using Verse.Sound;
 
 namespace ColonyDefaultsUIRethemed;
 
-// Adds the defaults button beside the settings gear on UI Rethemed - Work's and Schedule's title bars, which replace the vanilla tables and their default column.
+// Adds the defaults button beside the settings gear on UI Rethemed - Work's, Schedule's and Assign's title bars, which replace the vanilla tables and their default column.
 [StaticConstructorOnStartup]
 public static class TitleBarDefaults
 {
@@ -49,6 +49,7 @@ public static class TitleBarDefaults
 
         Hook(harmony, "UIRethemed.Work.WorkTab", nameof(EnterWork));
         Hook(harmony, "UIRethemed.Schedule.ScheduleTab", nameof(EnterSchedule));
+        Hook(harmony, "UIRethemed.Assign.AssignTab", nameof(EnterAssign));
     }
 
     // Each window's own TitleBar method; skipped when that UI Rethemed mod isn't active.
@@ -70,6 +71,11 @@ public static class TitleBarDefaults
     private static void EnterSchedule()
     {
         drawing = PawnDefault.Schedule;
+    }
+
+    private static void EnterAssign()
+    {
+        drawing = PawnDefault.Assignments;
     }
 
     private static Exception? Leave(Exception? __exception)

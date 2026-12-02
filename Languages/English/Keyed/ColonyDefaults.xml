@@ -4,11 +4,12 @@
   <ColonyDefaults_ModName>Colony Defaults</ColonyDefaults_ModName>
 
   <ColonyDefaults_NewGamesSection>New games</ColonyDefaults_NewGamesSection>
-  <ColonyDefaults_EnableNewGameDefaults>"Set as default" on the storyteller and world pages</ColonyDefaults_EnableNewGameDefaults>
-  <ColonyDefaults_EnableNewGameDefaultsTip>Adds a Set as default button to the storyteller and world generation pages when starting a new game, and fills in the saved choices the next time you start a colony. The world seed is never saved.</ColonyDefaults_EnableNewGameDefaultsTip>
-  <ColonyDefaults_StorytellerDefault>Storyteller and difficulty</ColonyDefaults_StorytellerDefault>
-  <ColonyDefaults_WorldDefault>World generation</ColonyDefaults_WorldDefault>
-  <ColonyDefaults_QuestRewardDefault>Quest reward preferences</ColonyDefaults_QuestRewardDefault>
+  <ColonyDefaults_ApplyStoryteller>Storyteller and difficulty defaults</ColonyDefaults_ApplyStoryteller>
+  <ColonyDefaults_ApplyStorytellerTip>Adds a Set as default button to the storyteller page when starting a new game, and fills in the saved storyteller, difficulty (custom settings included) and reload-anytime or commitment mode the next time you start a colony. Turn it off to keep the game's own choices; your saved default is kept.</ColonyDefaults_ApplyStorytellerTip>
+  <ColonyDefaults_ApplyWorld>World generation defaults</ColonyDefaults_ApplyWorld>
+  <ColonyDefaults_ApplyWorldTip>Adds a Set as default button to the world generation page, and fills in the saved planet settings, factions, map size and starting season the next time you start a colony. The world seed is never saved. Turn it off to keep the game's own choices; your saved default is kept.</ColonyDefaults_ApplyWorldTip>
+  <ColonyDefaults_ApplyQuestRewards>Quest reward defaults</ColonyDefaults_ApplyQuestRewards>
+  <ColonyDefaults_ApplyQuestRewardsTip>Adds a Set as default button to the quest reward preferences window, and applies the saved Accept goodwill and Accept honor choices to factions in future games. Turn it off to keep the game's own choices; your saved default is kept.</ColonyDefaults_ApplyQuestRewardsTip>
   <ColonyDefaults_SetAsDefault>Set as default</ColonyDefaults_SetAsDefault>
   <ColonyDefaults_SetStorytellerDefaultTip>Save the storyteller, difficulty (including custom difficulty settings) and reload-anytime or commitment mode as the default for new games.</ColonyDefaults_SetStorytellerDefaultTip>
   <ColonyDefaults_SetWorldDefaultTip>Save planet coverage, rainfall, temperature, population, pollution, landmarks, factions, map size and starting season as the default for new games. The seed stays random. Factions added by mods later are offered when the world page opens.</ColonyDefaults_SetWorldDefaultTip>
@@ -28,12 +29,20 @@
   <ColonyDefaults_NewFactionsAdded>New factions added to this world and your default.</ColonyDefaults_NewFactionsAdded>
 
   <ColonyDefaults_NewColonistsSection>New colonists</ColonyDefaults_NewColonistsSection>
+  <ColonyDefaults_SavedDefault>Saved default</ColonyDefaults_SavedDefault>
   <ColonyDefaults_ColonistDefault>Colonist default</ColonyDefaults_ColonistDefault>
   <ColonyDefaults_SlaveDefault>Slave default</ColonyDefaults_SlaveDefault>
   <ColonyDefaults_SlaveDefaultNeedsIdeology>Slaves need the Ideology DLC.</ColonyDefaults_SlaveDefaultNeedsIdeology>
   <ColonyDefaults_Saved>saved</ColonyDefaults_Saved>
   <ColonyDefaults_NotSaved>none</ColonyDefaults_NotSaved>
   <ColonyDefaults_Clear>Clear</ColonyDefaults_Clear>
+  <ColonyDefaults_ClearSaved>Clear saved default</ColonyDefaults_ClearSaved>
+  <ColonyDefaults_ClearColonistDefault>Clear colonist default</ColonyDefaults_ClearColonistDefault>
+  <ColonyDefaults_ClearSlaveDefault>Clear slave default</ColonyDefaults_ClearSlaveDefault>
+  <ColonyDefaults_ClearTip>Forget the saved default. Pawns and games already set up keep what they have.</ColonyDefaults_ClearTip>
+  <ColonyDefaults_NothingSaved>Nothing saved yet.</ColonyDefaults_NothingSaved>
+  <ColonyDefaults_OnSummary>{0} of {1} on</ColonyDefaults_OnSummary>
+  <ColonyDefaults_SavedSummary>{0} saved</ColonyDefaults_SavedSummary>
   <ColonyDefaults_Delete>Delete</ColonyDefaults_Delete>
 
   <ColonyDefaults_ApplySchedule>Default schedule for new colonists</ColonyDefaults_ApplySchedule>
@@ -41,7 +50,7 @@
   <ColonyDefaults_ApplyWorkPriorities>Default work priorities for new colonists</ColonyDefaults_ApplyWorkPriorities>
   <ColonyDefaults_ApplyWorkPrioritiesTip>Adds a default button beside each pawn's copy and paste buttons on the Work tab (or beside the settings button on UI Rethemed - Work's title bar). Use it to make a pawn's work priorities the default, or to load the default onto pawns; every colonist or slave who joins your colony afterwards starts with them. Jobs a pawn can't do are left as they are. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyWorkPrioritiesTip>
   <ColonyDefaults_ApplyAssignments>Default assignments for new colonists</ColonyDefaults_ApplyAssignments>
-  <ColonyDefaults_ApplyAssignmentsTip>Adds a default button on the left of the Assign tab. Use it to make everything on a pawn's row the default, or to load the default onto pawns: hostility response, medical care, apparel, food, drug and reading policies, and what they carry. Every colonist or slave who joins your colony afterwards starts with it. Policies are matched by name, so a colony without a policy of that name keeps the game's default for it. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyAssignmentsTip>
+  <ColonyDefaults_ApplyAssignmentsTip>Adds a default button on the left of the Assign tab (or beside the settings button on UI Rethemed - Assign's title bar). Use it to make everything on a pawn's row the default, or to load the default onto pawns: hostility response, medical care, apparel, food, drug and reading policies, and what they carry. Every colonist or slave who joins your colony afterwards starts with it. Policies are matched by name, so a colony without a policy of that name keeps the game's default for it. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyAssignmentsTip>
 
   <ColonyDefaults_ScheduleTip>The default schedule for pawns that join the colony. Click to set this pawn's schedule as the default, load the default onto this pawn, or clear it.</ColonyDefaults_ScheduleTip>
   <ColonyDefaults_ScheduleSet>{0}'s schedule is now the default for {1}.</ColonyDefaults_ScheduleSet>

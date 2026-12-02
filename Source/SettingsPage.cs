@@ -4,10 +4,12 @@ using Verse;
 
 namespace ColonyDefaults;
 
+// The vanilla look; the UI Rethemed add-on draws its own page when Core is active.
 public static class SettingsPage
 {
     private const float RowHeight = 30f;
     private const float ButtonWidth = 110f;
+    private const float Indent = 24f;
 
     private static readonly Listing_Standard listing = new Listing_Standard();
     private static Vector2 scroll;
@@ -25,40 +27,28 @@ public static class SettingsPage
         Widgets.BeginScrollView(inRect, ref scroll, view);
         listing.Begin(view);
 
-        Heading(listing, "ColonyDefaults_NewGamesSection");
-        listing.CheckboxLabeled(Texts.Get("ColonyDefaults_EnableNewGameDefaults"), ref Settings.enableNewGameDefaults, Texts.Get("ColonyDefaults_EnableNewGameDefaultsTip"));
-        if (ClearRow(listing, "ColonyDefaults_StorytellerDefault", Settings.storytellerDefaults != null))
+        Heading("ColonyDefaults_NewGamesSection");
+        foreach (DefaultEntry entry in DefaultEntry.NewGame)
         {
-            Settings.storytellerDefaults = null;
-            ColonyDefaultsMod.Save();
+            EntryRows(entry);
         }
 
-        if (ClearRow(listing, "ColonyDefaults_WorldDefault", Settings.worldDefaults != null))
+        Heading("ColonyDefaults_NewColonistsSection");
+        foreach (DefaultEntry entry in DefaultEntry.NewColonists)
         {
-            Settings.worldDefaults = null;
-            ColonyDefaultsMod.Save();
+            EntryRows(entry);
         }
 
-        if (ClearRow(listing, "ColonyDefaults_QuestRewardDefault", QuestRewardDefaults.IsSet))
-        {
-            QuestRewardDefaults.Clear();
-        }
-
-        Heading(listing, "ColonyDefaults_NewColonistsSection");
-        PawnDefaultRows(listing, PawnDefault.Schedule, ref Settings.applyDefaultSchedule);
-        PawnDefaultRows(listing, PawnDefault.WorkPriorities, ref Settings.applyDefaultWorkPriorities);
-        PawnDefaultRows(listing, PawnDefault.Assignments, ref Settings.applyDefaultAssignments);
-
-        Heading(listing, "ColonyDefaults_BillTemplatesSection");
+        Heading("ColonyDefaults_BillTemplatesSection");
         listing.CheckboxLabeled(Texts.Get("ColonyDefaults_EnableBillTemplates"), ref Settings.enableBillTemplates, Texts.Get("ColonyDefaults_EnableBillTemplatesTip"));
-        TemplateRows(listing);
+        TemplateRows();
 
         viewHeight = listing.CurHeight + 12f;
         listing.End();
         Widgets.EndScrollView();
     }
 
-    private static void Heading(Listing_Standard listing, string key)
+    private static void Heading(string key)
     {
         listing.Gap(8f);
         Text.Font = GameFont.Medium;
@@ -67,29 +57,32 @@ public static class SettingsPage
         listing.GapLine(6f);
     }
 
-    private static void PawnDefaultRows(Listing_Standard listing, PawnDefault kind, ref bool apply)
+    private static void EntryRows(DefaultEntry entry)
     {
-        listing.CheckboxLabeled(Texts.Get(kind.ApplyKey), ref apply, Texts.Get(kind.ApplyTipKey));
-        if (ClearRow(listing, "ColonyDefaults_ColonistDefault", kind.IsSet(false)))
+        bool on = entry.On;
+        listing.CheckboxLabeled(Texts.Get(entry.labelKey), ref on, Texts.Get(entry.tipKey));
+        entry.On = on;
+        if (ClearRow(entry.HasSlaveDefault ? "ColonyDefaults_ColonistDefault" : "ColonyDefaults_SavedDefault", entry.IsSet, true, null))
         {
-            kind.Clear(false);
+            entry.Clear();
         }
 
-        if (ClearRow(listing, "ColonyDefaults_SlaveDefault", kind.IsSet(true), ModsConfig.IdeologyActive, "ColonyDefaults_SlaveDefaultNeedsIdeology"))
+        if (entry.HasSlaveDefault && ClearRow("ColonyDefaults_SlaveDefault", entry.SlaveIsSet, ModsConfig.IdeologyActive, "ColonyDefaults_SlaveDefaultNeedsIdeology"))
         {
-            kind.Clear(true);
+            entry.ClearSlave();
         }
     }
 
     // An indented "<label>: saved/none" line with a Clear button; true when Clear is clicked. A disabled row is greyed with a tooltip naming what it needs.
-    private static bool ClearRow(Listing_Standard listing, string labelKey, bool isSet, bool enabled = true, string? disabledTipKey = null)
+    private static bool ClearRow(string labelKey, bool isSet, bool enabled, string? disabledTipKey)
     {
         Rect row = listing.GetRect(RowHeight);
+        Rect label = new Rect(row.x + Indent, row.y, row.width - Indent - ButtonWidth - 8f, row.height);
         if (!enabled)
         {
             GUI.color = Widgets.InactiveColor;
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(row.x + 24f, row.y, row.width - 24f, row.height), Texts.Get(labelKey));
+            Widgets.Label(label, Texts.Get(labelKey));
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
             if (disabledTipKey != null)
@@ -100,7 +93,6 @@ public static class SettingsPage
             return false;
         }
 
-        Rect label = new Rect(row.x + 24f, row.y, row.width - 24f - ButtonWidth - 8f, row.height);
         Text.Anchor = TextAnchor.MiddleLeft;
         Widgets.Label(label, Texts.Get(labelKey));
         GUI.color = isSet ? Color.white : Widgets.InactiveColor;
@@ -112,7 +104,7 @@ public static class SettingsPage
         return Widgets.ButtonText(button, Texts.Get("ColonyDefaults_Clear"), active: isSet) && isSet;
     }
 
-    private static void TemplateRows(Listing_Standard listing)
+    public static List<string> TemplateLabels()
     {
         List<BillTemplate> templates = BillTemplates.All;
         if (templateRevision != BillTemplates.Revision || templateRows.Count != templates.Count)
@@ -125,6 +117,13 @@ public static class SettingsPage
             }
         }
 
+        return templateRows;
+    }
+
+    private static void TemplateRows()
+    {
+        List<BillTemplate> templates = BillTemplates.All;
+        List<string> labels = TemplateLabels();
         if (templates.Count == 0)
         {
             GUI.color = Widgets.InactiveColor;
@@ -142,7 +141,7 @@ public static class SettingsPage
             }
 
             Text.Anchor = TextAnchor.MiddleLeft;
-            Widgets.Label(new Rect(row.x + 24f, row.y, row.width - 24f - ButtonWidth - 8f, row.height), templateRows[i]);
+            Widgets.Label(new Rect(row.x + Indent, row.y, row.width - Indent - ButtonWidth - 8f, row.height), labels[i]);
             Text.Anchor = TextAnchor.UpperLeft;
             if (Widgets.ButtonText(new Rect(row.xMax - ButtonWidth, row.y + 2f, ButtonWidth, row.height - 4f), Texts.Get("ColonyDefaults_Delete")))
             {

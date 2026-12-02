@@ -11,7 +11,7 @@ public static class Patch_Page_SelectStoryteller_PreOpen
     public static void Postfix(ref StorytellerDef ___storyteller, ref DifficultyDef ___difficulty, ref Difficulty ___difficultyValues)
     {
         StorytellerDefaults? defaults = ColonyDefaultsMod.Settings.storytellerDefaults;
-        if (!NewGameDefaults.Enabled || defaults == null || ___difficulty != null)
+        if (!NewGameDefaults.StorytellerEnabled || defaults == null || ___difficulty != null)
         {
             return;
         }

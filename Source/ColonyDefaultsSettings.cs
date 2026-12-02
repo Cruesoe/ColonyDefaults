@@ -6,7 +6,9 @@ namespace ColonyDefaults;
 // Mod settings load before defs exist, so every def is stored by defName.
 public class ColonyDefaultsSettings : ModSettings
 {
-    public bool enableNewGameDefaults = true;
+    public bool applyStorytellerDefaults = true;
+    public bool applyWorldDefaults = true;
+    public bool applyQuestRewardDefaults = true;
     public StorytellerDefaults? storytellerDefaults;
     public WorldDefaults? worldDefaults;
     public Dictionary<string, bool> defaultGoodwillRewards = new Dictionary<string, bool>();
@@ -28,7 +30,9 @@ public class ColonyDefaultsSettings : ModSettings
     public override void ExposeData()
     {
         base.ExposeData();
-        Scribe_Values.Look(ref enableNewGameDefaults, "enableNewGameDefaults", true);
+        Scribe_Values.Look(ref applyStorytellerDefaults, "applyStorytellerDefaults", true);
+        Scribe_Values.Look(ref applyWorldDefaults, "applyWorldDefaults", true);
+        Scribe_Values.Look(ref applyQuestRewardDefaults, "applyQuestRewardDefaults", true);
         Scribe_Deep.Look(ref storytellerDefaults, "storytellerDefaults");
         Scribe_Deep.Look(ref worldDefaults, "worldDefaults");
         Scribe_Collections.Look(ref defaultGoodwillRewards, "defaultGoodwillRewards", LookMode.Value, LookMode.Value);
