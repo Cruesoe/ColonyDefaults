@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Colony Defaults</name>
+  <author>Cruesoe</author>
+  <packageId>cruesoe.colonydefaults</packageId>
+  <modVersion IgnoreIfNoMatchingField="True">261202</modVersion>
+  <supportedVersions>
+    <li>1.6</li>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Ludeon.RimWorld</li>
+    <li>brrainz.harmony</li>
+    <li>LazyFridayStudio.UIRethemed.Core</li>
+    <li>LazyFridayStudio.UIRethemed.Work</li>
+    <li>LazyFridayStudio.UIRethemed.Schedule</li>
+  </loadAfter>
+  <incompatibleWith>
+    <li>cruesoe.vanillauiplus</li>
+    <li>defaults.1trickPwnyta</li>
+    <li>experimental.defaults.1trickPwnyta</li>
+    <li>erdelf.ExportAgency</li>
+    <li>savestoragesettings.kv.rw</li>
+  </incompatibleWith>
+  <description>Set things up once and have them ready in every colony you start.
+
+Defaults
+- Storyteller and world: a Set as default button on the storyteller and world generation pages saves your storyteller, difficulty (custom settings included), reload-anytime or commitment mode, planet settings, factions, map size and starting season. They're filled in the next time you start a game. The seed stays random, and factions added by mods later are offered when the world page opens.
+- Quest rewards: save your Accept goodwill and Accept honor choices by faction type.
+- Schedule, work priorities and assignments: a small default button beside each pawn's copy and paste buttons on the Schedule, Work and Assign tabs. Make a pawn's settings the default, load the default onto one pawn or all of them, and every colonist who joins afterwards starts with it. Slaves can have their own default.
+
+Bill templates
+A small button beside the paste button on every workbench's bills tab saves the bench's bills as a named template. Load a template onto any bench, in this game or a later one: build up your tailoring list once and reuse it. Loaded bills are added after the bench's own. Each bill keeps its repeat mode and counts, ingredients, quality and hit point limits, ingredient radius, skill range and where it stores its products (matched by stockpile name). Bills a bench can't make are skipped and named.
+
+Works with the UI Rethemed mods: on UI Rethemed - Work and Schedule the default button sits beside the settings button on the title bar.
+
+Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
+
+Not compatible with Vanilla UI+, which has the same defaults, or with other defaults and bill-saving mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
+</ModMetaData>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>ColonyDefaults</RootNamespace>
+    <AssemblyName>ColonyDefaults</AssemblyName>
+    <Nullable>enable</Nullable>
+    <UnityModules>CoreModule;IMGUIModule;TextRenderingModule</UnityModules>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="UIRethemed\**" />
+    <None Remove="UIRethemed\**" />
+  </ItemGroup>
+
+</Project>

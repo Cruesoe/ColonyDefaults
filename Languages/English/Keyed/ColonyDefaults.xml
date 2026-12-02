@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ColonyDefaults_ModName>Colony Defaults</ColonyDefaults_ModName>
+
+  <ColonyDefaults_NewGamesSection>New games</ColonyDefaults_NewGamesSection>
+  <ColonyDefaults_EnableNewGameDefaults>"Set as default" on the storyteller and world pages</ColonyDefaults_EnableNewGameDefaults>
+  <ColonyDefaults_EnableNewGameDefaultsTip>Adds a Set as default button to the storyteller and world generation pages when starting a new game, and fills in the saved choices the next time you start a colony. The world seed is never saved.</ColonyDefaults_EnableNewGameDefaultsTip>
+  <ColonyDefaults_StorytellerDefault>Storyteller and difficulty</ColonyDefaults_StorytellerDefault>
+  <ColonyDefaults_WorldDefault>World generation</ColonyDefaults_WorldDefault>
+  <ColonyDefaults_QuestRewardDefault>Quest reward preferences</ColonyDefaults_QuestRewardDefault>
+  <ColonyDefaults_SetAsDefault>Set as default</ColonyDefaults_SetAsDefault>
+  <ColonyDefaults_SetStorytellerDefaultTip>Save the storyteller, difficulty (including custom difficulty settings) and reload-anytime or commitment mode as the default for new games.</ColonyDefaults_SetStorytellerDefaultTip>
+  <ColonyDefaults_SetWorldDefaultTip>Save planet coverage, rainfall, temperature, population, pollution, landmarks, factions, map size and starting season as the default for new games. The seed stays random. Factions added by mods later are offered when the world page opens.</ColonyDefaults_SetWorldDefaultTip>
+  <ColonyDefaults_ChooseDifficultyFirst>Choose a difficulty before saving it as the default.</ColonyDefaults_ChooseDifficultyFirst>
+  <ColonyDefaults_NewGameDefaultsSaved>Saved as the default for new games.</ColonyDefaults_NewGameDefaultsSaved>
+  <ColonyDefaults_SetQuestRewardDefaultsTip>Save the current Accept goodwill and Accept honor choices by faction type and apply them when factions are created in future games.</ColonyDefaults_SetQuestRewardDefaultsTip>
+  <ColonyDefaults_QuestRewardDefaultsSaved>Saved quest reward preferences as the default for future games.</ColonyDefaults_QuestRewardDefaultsSaved>
+
+  <ColonyDefaults_NewFactionsTitle>New factions</ColonyDefaults_NewFactionsTitle>
+  <ColonyDefaults_NewFactionsIntro>These factions have been added to the game since you saved your default world settings. Ticked factions are added to this world and to your default. Factions left unticked won't be offered again.</ColonyDefaults_NewFactionsIntro>
+  <ColonyDefaults_NewFactionsLegacy>Your default world settings don't record which factions were available when they were saved. These are all the factions your default doesn't include. Tick any you want to add to this world and to your default. Factions left unticked won't be offered again.</ColonyDefaults_NewFactionsLegacy>
+  <ColonyDefaults_NewFactionReplaces>replaces {0}</ColonyDefaults_NewFactionReplaces>
+  <ColonyDefaults_NewFactionsLimit>A world can have at most {0} factions. Untick another faction first.</ColonyDefaults_NewFactionsLimit>
+  <ColonyDefaults_NewFactionsAdd>Add {0} to default</ColonyDefaults_NewFactionsAdd>
+  <ColonyDefaults_NewFactionsSkip>Don't add any</ColonyDefaults_NewFactionsSkip>
+  <ColonyDefaults_NewFactionsLater>Ask me next time</ColonyDefaults_NewFactionsLater>
+  <ColonyDefaults_NewFactionsAdded>New factions added to this world and your default.</ColonyDefaults_NewFactionsAdded>
+
+  <ColonyDefaults_NewColonistsSection>New colonists</ColonyDefaults_NewColonistsSection>
+  <ColonyDefaults_ColonistDefault>Colonist default</ColonyDefaults_ColonistDefault>
+  <ColonyDefaults_SlaveDefault>Slave default</ColonyDefaults_SlaveDefault>
+  <ColonyDefaults_SlaveDefaultNeedsIdeology>Slaves need the Ideology DLC.</ColonyDefaults_SlaveDefaultNeedsIdeology>
+  <ColonyDefaults_Saved>saved</ColonyDefaults_Saved>
+  <ColonyDefaults_NotSaved>none</ColonyDefaults_NotSaved>
+  <ColonyDefaults_Clear>Clear</ColonyDefaults_Clear>
+  <ColonyDefaults_Delete>Delete</ColonyDefaults_Delete>
+
+  <ColonyDefaults_ApplySchedule>Default schedule for new colonists</ColonyDefaults_ApplySchedule>
+  <ColonyDefaults_ApplyScheduleTip>Adds a default button beside each pawn's copy and paste buttons on the Schedule tab (or beside the settings button on UI Rethemed - Schedule's title bar). Use it to make a pawn's schedule the default, or to load the default onto pawns; every pawn that joins your colony afterwards starts with it. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyScheduleTip>
+  <ColonyDefaults_ApplyWorkPriorities>Default work priorities for new colonists</ColonyDefaults_ApplyWorkPriorities>
+  <ColonyDefaults_ApplyWorkPrioritiesTip>Adds a default button beside each pawn's copy and paste buttons on the Work tab (or beside the settings button on UI Rethemed - Work's title bar). Use it to make a pawn's work priorities the default, or to load the default onto pawns; every colonist or slave who joins your colony afterwards starts with them. Jobs a pawn can't do are left as they are. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyWorkPrioritiesTip>
+  <ColonyDefaults_ApplyAssignments>Default assignments for new colonists</ColonyDefaults_ApplyAssignments>
+  <ColonyDefaults_ApplyAssignmentsTip>Adds a default button on the left of the Assign tab. Use it to make everything on a pawn's row the default, or to load the default onto pawns: hostility response, medical care, apparel, food, drug and reading policies, and what they carry. Every colonist or slave who joins your colony afterwards starts with it. Policies are matched by name, so a colony without a policy of that name keeps the game's default for it. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyAssignmentsTip>
+
+  <ColonyDefaults_ScheduleTip>The default schedule for pawns that join the colony. Click to set this pawn's schedule as the default, load the default onto this pawn, or clear it.</ColonyDefaults_ScheduleTip>
+  <ColonyDefaults_ScheduleSet>{0}'s schedule is now the default for {1}.</ColonyDefaults_ScheduleSet>
+  <ColonyDefaults_ScheduleLoaded>{0} now has the default schedule.</ColonyDefaults_ScheduleLoaded>
+  <ColonyDefaults_ScheduleTitle>Default schedule</ColonyDefaults_ScheduleTitle>
+  <ColonyDefaults_ScheduleWindowTip>The schedule every pawn who joins your colony starts with. Set it from a pawn, load it onto everyone, or clear it.</ColonyDefaults_ScheduleWindowTip>
+  <ColonyDefaults_WorkPrioritiesTip>The default work priorities for pawns that join the colony. Click to set this pawn's work priorities as the default, load the default onto this pawn, or clear it.</ColonyDefaults_WorkPrioritiesTip>
+  <ColonyDefaults_WorkPrioritiesSet>{0}'s work priorities are now the default for {1}.</ColonyDefaults_WorkPrioritiesSet>
+  <ColonyDefaults_WorkPrioritiesLoaded>{0} now has the default work priorities.</ColonyDefaults_WorkPrioritiesLoaded>
+  <ColonyDefaults_WorkPrioritiesTitle>Default work priorities</ColonyDefaults_WorkPrioritiesTitle>
+  <ColonyDefaults_WorkPrioritiesWindowTip>The work priorities every pawn who joins your colony starts with. Set them from a pawn, load them onto everyone, or clear them.</ColonyDefaults_WorkPrioritiesWindowTip>
+  <ColonyDefaults_AssignmentsTip>The default assignments (hostility response, medical care, policies and carried items) for pawns that join the colony. Click to set this pawn's assignments as the default, load the default onto this pawn, or clear it.</ColonyDefaults_AssignmentsTip>
+  <ColonyDefaults_AssignmentsSet>{0}'s assignments are now the default for {1}.</ColonyDefaults_AssignmentsSet>
+  <ColonyDefaults_AssignmentsLoaded>{0} now has the default assignments.</ColonyDefaults_AssignmentsLoaded>
+  <ColonyDefaults_AssignmentsTitle>Default assignments</ColonyDefaults_AssignmentsTitle>
+  <ColonyDefaults_AssignmentsWindowTip>The assignments every pawn who joins your colony starts with. Set them from a pawn, load them onto everyone, or clear them.</ColonyDefaults_AssignmentsWindowTip>
+
+  <ColonyDefaults_MatchesTip>This pawn matches the default.</ColonyDefaults_MatchesTip>
+  <ColonyDefaults_SlaveTip>Slaves have their own default, so the menu here sets and loads the slave default. Slaves who join while no slave default is set get the colonist default.</ColonyDefaults_SlaveTip>
+  <ColonyDefaults_MenuSet>Set as default</ColonyDefaults_MenuSet>
+  <ColonyDefaults_MenuSetSlave>Set as slave default</ColonyDefaults_MenuSetSlave>
+  <ColonyDefaults_MenuSetFrom>Set default from...</ColonyDefaults_MenuSetFrom>
+  <ColonyDefaults_MenuSetFromSlave>Set slave default from...</ColonyDefaults_MenuSetFromSlave>
+  <ColonyDefaults_MenuLoad>Load default</ColonyDefaults_MenuLoad>
+  <ColonyDefaults_MenuLoadSlave>Load slave default</ColonyDefaults_MenuLoadSlave>
+  <ColonyDefaults_MenuLoadAll>Load default onto all colonists</ColonyDefaults_MenuLoadAll>
+  <ColonyDefaults_MenuLoadAllSlave>Load slave default onto all slaves</ColonyDefaults_MenuLoadAllSlave>
+  <ColonyDefaults_MenuClear>Clear default</ColonyDefaults_MenuClear>
+  <ColonyDefaults_MenuClearSlave>Clear slave default</ColonyDefaults_MenuClearSlave>
+  <ColonyDefaults_AlreadyMatches>already matches</ColonyDefaults_AlreadyMatches>
+  <ColonyDefaults_NotSet>no default set</ColonyDefaults_NotSet>
+  <ColonyDefaults_AllMatch>all already match</ColonyDefaults_AllMatch>
+  <ColonyDefaults_NoColonists>no colonists</ColonyDefaults_NoColonists>
+  <ColonyDefaults_NoSlaves>no slaves</ColonyDefaults_NoSlaves>
+  <ColonyDefaults_LoadedAll>Loaded the default onto {0} pawns.</ColonyDefaults_LoadedAll>
+  <ColonyDefaults_ForColonists>new colonists</ColonyDefaults_ForColonists>
+  <ColonyDefaults_ForSlaves>new slaves</ColonyDefaults_ForSlaves>
+
+  <ColonyDefaults_BillTemplatesSection>Bill templates</ColonyDefaults_BillTemplatesSection>
+  <ColonyDefaults_EnableBillTemplates>Bill templates button on the bills tab</ColonyDefaults_EnableBillTemplates>
+  <ColonyDefaults_EnableBillTemplatesTip>Adds a small button beside the paste button on every workbench's bills tab. Use it to save the bench's bills as a named template, and to load a template onto any bench, in this game or a later one.</ColonyDefaults_EnableBillTemplatesTip>
+  <ColonyDefaults_TemplatesNone>No bill templates saved yet. Use the templates button on a workbench's bills tab.</ColonyDefaults_TemplatesNone>
+  <ColonyDefaults_TemplateRow>{0} ({1} bills)</ColonyDefaults_TemplateRow>
+  <ColonyDefaults_BillTemplates>Bill templates</ColonyDefaults_BillTemplates>
+  <ColonyDefaults_BillTemplatesTip>Bill templates: save this bench's bills to use again, or load a saved set of bills. Templates are kept between games.</ColonyDefaults_BillTemplatesTip>
+  <ColonyDefaults_TemplateSave>Save these bills as a template...</ColonyDefaults_TemplateSave>
+  <ColonyDefaults_TemplateNoBills>no bills</ColonyDefaults_TemplateNoBills>
+  <ColonyDefaults_TemplateNone>No saved templates</ColonyDefaults_TemplateNone>
+  <ColonyDefaults_TemplateLoad>Load {0} ({1} of {2} bills)</ColonyDefaults_TemplateLoad>
+  <ColonyDefaults_TemplateFull>bill limit reached</ColonyDefaults_TemplateFull>
+  <ColonyDefaults_TemplateNoneHere>none can be made here</ColonyDefaults_TemplateNoneHere>
+  <ColonyDefaults_TemplateDelete>Delete a template...</ColonyDefaults_TemplateDelete>
+  <ColonyDefaults_TemplateDeleteConfirm>Delete the bill template "{0}"? This can't be undone.</ColonyDefaults_TemplateDeleteConfirm>
+  <ColonyDefaults_TemplateName>Template name</ColonyDefaults_TemplateName>
+  <ColonyDefaults_TemplateReplace>A bill template called "{0}" already exists. Replace it with this bench's bills?</ColonyDefaults_TemplateReplace>
+  <ColonyDefaults_TemplateSaved>Saved {1} bills as the template "{0}".</ColonyDefaults_TemplateSaved>
+  <ColonyDefaults_TemplateLoaded>Added {0} bills from "{1}".</ColonyDefaults_TemplateLoaded>
+  <ColonyDefaults_TemplateSkipped>Skipped: {0}.</ColonyDefaults_TemplateSkipped>
+
+</LanguageData>

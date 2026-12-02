@@ -1,0 +1,53 @@
+[b]Save your favorite new-game settings, colonist settings and workbench bills once, and have them ready in every colony you start.[/b]
+
+Every new colony starts the same way: pick the storyteller, set up the world, fix everyone's schedule and work, then rebuild the same bills on every bench. This mod remembers all of it for you.
+
+[h2]New game defaults[/h2]
+[list]
+[*]A Set as default button on the storyteller page saves your storyteller, difficulty (custom settings included) and reload-anytime or commitment mode.
+[*]A Set as default button on the world generation page saves planet coverage, rainfall, temperature, population, pollution, landmarks, factions, map size and starting season. The seed stays random.
+[*]Saved choices are filled in the next time you start a game, and you can still change them before you begin.
+[*]Factions added by mods since you saved your world default are offered when the world page opens.
+[*]A Set as default button in the quest reward preferences window saves your Accept goodwill and Accept honor choices by faction type.
+[/list]
+
+[h2]Colonist defaults[/h2]
+[list]
+[*]A small default button sits beside each pawn's copy and paste buttons on the Schedule, Work and Assign tabs.
+[*]Make a pawn's schedule, work priorities or assignments the default, load the default onto one pawn, or load it onto everyone at once.
+[*]Every colonist who joins afterwards starts with the defaults, whether recruited, rescued or wandering in.
+[*]Assignments cover hostility response, medical care, apparel, food, drug and reading policies, and carried items. Policies are matched by name.
+[*]Slaves can have their own defaults; slaves without one get the colonist default.
+[/list]
+
+[h2]Bill templates[/h2]
+[list]
+[*]A small templates button sits beside the paste button on every workbench's bills tab.
+[*]Save a bench's bills as a named template, and load it onto any bench, in this game or a later one. Build up your tailoring list once and reuse it in every colony.
+[*]Loaded bills are added after the bench's own bills.
+[*]Each bill keeps its repeat mode and counts, ingredients, quality and hit point limits, ingredient radius, skill range and where it stores its products (matched by stockpile name).
+[*]Bills a bench can't make are skipped and named, and the load menu shows how many of each template's bills fit the bench.
+[/list]
+
+[h2]Settings[/h2]
+[list]
+[*][b]New game defaults[/b]: turn the Set as default buttons on or off, and clear the saved storyteller, world and quest reward defaults.
+[*][b]New colonists[/b]: turn each colonist default on or off, and clear the colonist and slave defaults.
+[*][b]Bill templates[/b]: turn the templates button on or off, and delete saved templates.
+[/list]
+
+[h2]Compatibility[/h2]
+Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url] mods: on UI Rethemed - Work and UI Rethemed - Schedule the default button sits beside the settings button on the title bar. Works with Better Workbench Management.
+Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and bill-saving mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
+Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
+
+[h2]A note on AI[/h2]
+I have used AI in the development of my mods.
+
+I've spent 30 years of my adult life working in IT. I'm even part of an AI team. AI is here to stay, and it's a tool: used correctly, it makes development more streamlined. It doesn't replace human oversight, and it should not be used by those who don't understand its output.
+
+I understand the concerns some people have about AI, and I agree with many of them. AI should not be used for art. It should not be used to take people's jobs, or as an alternative to paying workers.
+
+I use it to streamline my development process: to analyze errors, to collect comments from Steam, Reddit and Discord, and to organize them into to-do lists. In short, it does what I can do, but quicker. Used correctly, it can greatly enhance the whole development process and life cycle.
+
+Ultimately, I make mods for myself, things I want. If you want them too, great.
