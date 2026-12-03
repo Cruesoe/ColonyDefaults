@@ -23,6 +23,7 @@
     <li>LazyFridayStudio.UIRethemed.Work</li>
     <li>LazyFridayStudio.UIRethemed.Schedule</li>
     <li>LazyFridayStudio.UIRethemed.Assign</li>
+    <li>LazyFridayStudio.UIRethemed.InspectorTabs</li>
   </loadAfter>
   <incompatibleWith>
     <li>cruesoe.vanillauiplus</li>

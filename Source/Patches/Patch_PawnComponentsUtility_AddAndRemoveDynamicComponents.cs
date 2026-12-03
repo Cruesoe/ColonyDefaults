@@ -1,8 +1,10 @@
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Applies when a pawn's timetable or policy trackers are first created for the player, including pawns generated straight into the faction; loading a save is unaffected.
 [HarmonyPatch(typeof(PawnComponentsUtility), nameof(PawnComponentsUtility.AddAndRemoveDynamicComponents))]

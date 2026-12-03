@@ -3,12 +3,10 @@ using RimWorld;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
-// Menus are built on click only.
 public static class DefaultsMenu
 {
-    // For one pawn's row: set from, load onto, load onto every other pawn of the same kind, clear.
     public static List<FloatMenuOption> ForPawn(PawnDefault kind, Pawn pawn, IEnumerable<Pawn> table)
     {
         bool slave = pawn.IsSlave;
@@ -37,7 +35,6 @@ public static class DefaultsMenu
         return new List<FloatMenuOption> { set, load, LoadAll(kind, table, slave), Clear(kind, slave) };
     }
 
-    // For a whole window: set from a picked pawn, load onto everyone, clear; slave entries only when there are slaves.
     public static List<FloatMenuOption> ForWindow(PawnDefault kind, List<Pawn> pawns)
     {
         bool anySlaves = false;

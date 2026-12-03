@@ -1,7 +1,7 @@
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
 public class AreaRecord : IExposable
 {

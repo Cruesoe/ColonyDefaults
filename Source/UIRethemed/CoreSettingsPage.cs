@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ColonyDefaults;
+using ColonyDefaults.Templates;
 using UIRethemed.Core;
 using UnityEngine;
 using Verse;
@@ -32,7 +33,6 @@ public static class CoreSettingsPage
     private static readonly Action<Listing_Standard> colonyCard = listing => EntriesCard(listing, DefaultEntry.Colony);
     private static readonly Action<Listing_Standard> templatesCard = TemplatesCard;
 
-    // Choice menus for each option, made once.
     private static readonly Dictionary<DefaultOption, Func<List<ChoiceSection>>> choiceMenus = new Dictionary<DefaultOption, Func<List<ChoiceSection>>>();
     private static readonly Dictionary<string, Texture2D> optionIcons = new Dictionary<string, Texture2D>();
 
@@ -41,7 +41,6 @@ public static class CoreSettingsPage
     private static Vector2 rightScroll;
     private static float rightHeight;
 
-    // "n of m on" and "n saved" summaries, built when their count changes.
     private static readonly Dictionary<int, string> onSummaries = new Dictionary<int, string>();
     private static readonly Dictionary<int, string> savedSummaries = new Dictionary<int, string>();
     private static string? category;
@@ -166,7 +165,7 @@ public static class CoreSettingsPage
 
                     break;
                 case DefaultOption.Kind.Slider:
-                    cards.Slider(listing, label, tip, option.getFloat(), option.min, option.max, option.step, option.textFunc, option.usual, option.setFloat);
+                    cards.Slider(listing, label, tip, option.getFloat(), option.min, option.max, option.Step, option.textFunc, option.usual, option.setFloat);
                     break;
                 case DefaultOption.Kind.Choice:
                     Rect line = listing.GetRect(RowHeight);

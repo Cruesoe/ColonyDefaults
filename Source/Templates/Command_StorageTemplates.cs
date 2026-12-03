@@ -1,11 +1,10 @@
 using System.Collections.Generic;
+using RimWorld;
 using UnityEngine;
 using Verse;
-using RimWorld;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
-// One button for all selected storage; a click opens one menu that loads onto all of them.
 public class Command_StorageTemplates : Command
 {
     private readonly StorageSettings settings;

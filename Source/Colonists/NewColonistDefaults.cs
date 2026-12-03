@@ -1,6 +1,6 @@
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 public static class NewColonistDefaults
 {
@@ -17,6 +17,12 @@ public static class NewColonistDefaults
     public static bool IsColonyHumanlike(Pawn pawn)
     {
         return pawn.RaceProps.Humanlike && !pawn.IsMutant && IsPlayerPawn(pawn);
+    }
+
+    // Babies born into the colony are left to the game; the menus can still load defaults onto them.
+    public static bool GetsJoinDefaults(Pawn pawn)
+    {
+        return IsColonyHumanlike(pawn) && !pawn.DevelopmentalStage.Baby();
     }
 
     // Enslaving joins the faction before the slave status is set, so IsSlave alone misses it.

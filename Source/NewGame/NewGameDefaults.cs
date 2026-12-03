@@ -7,7 +7,7 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.NewGame;
 
 public static class NewGameDefaults
 {

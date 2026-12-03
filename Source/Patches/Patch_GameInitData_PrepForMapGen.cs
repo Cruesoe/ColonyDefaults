@@ -1,7 +1,9 @@
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Starting colonists get the default schedule and assignments; their work priorities keep the game's skill-based split, set here.
 [HarmonyPatch(typeof(GameInitData), nameof(GameInitData.PrepForMapGen))]

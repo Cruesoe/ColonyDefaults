@@ -4,9 +4,8 @@ using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
-// The save, load and delete menu shared by the policy, storage and surgery template buttons.
 public static class TemplateMenu
 {
     public static void Open<T>(string title, string saveLabel, string? cantSave, Action<string> save, string defaultName, List<T> templates, Func<T, string> loadLabel, Func<T, string?> cantLoad, Action<T> load) where T : SavedTemplate

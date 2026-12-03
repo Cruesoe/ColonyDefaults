@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 // An apparel, food, drug or reading policy; kind is the policy class name.
 public class PolicyTemplate : SavedTemplate
@@ -15,6 +15,8 @@ public class PolicyTemplate : SavedTemplate
     public override int Count => drugs.Count > 0 ? drugs.Count : filter?.allowed.Count ?? 0;
 
     public override string RowKey => "ColonyDefaults_PolicyTemplateRow_" + kind;
+
+    public override bool SameSlot(SavedTemplate other) => other is PolicyTemplate policy && policy.kind == kind && policy.name == name;
 
     public override void ExposeData()
     {

@@ -1,7 +1,8 @@
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using RimWorld;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Made with every Game; a loaded save then reads its own values over these.
 [HarmonyPatch(typeof(PlaySettings), MethodType.Constructor)]

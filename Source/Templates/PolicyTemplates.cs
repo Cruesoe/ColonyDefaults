@@ -6,19 +6,16 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
-// Templates for the four policy windows; kind is the policy class name, so each window lists only its own kind.
 public static class PolicyTemplates
 {
     private const float ButtonWidth = 200f;
 
-    // The window's SelectedPolicy property, by window type; resolved on first click and kept for the session.
     private static readonly Dictionary<Type, System.Reflection.PropertyInfo?> selected = new Dictionary<Type, System.Reflection.PropertyInfo?>();
 
     public static bool Enabled => ColonyDefaultsMod.Settings.enablePolicyTemplates;
 
-    // contents is the policy contents rect; the button goes under the policy list, beside the window's close button.
     public static void DrawButton(Window window, Rect contents)
     {
         Text.Font = GameFont.Small;
@@ -65,7 +62,6 @@ public static class PolicyTemplates
             template => Load(template, window, property));
     }
 
-    // The policy type the window manages, from its generic base class.
     private static string KindOf(Window window)
     {
         Type? type = window.GetType();
@@ -124,9 +120,35 @@ public static class PolicyTemplates
         }
 
         Restore(template, policy);
-        policy.label = template.name;
+        policy.label = UniqueLabel(template.name, template.kind);
         property.SetValue(window, policy);
         Messages.Message("ColonyDefaults_PolicyTemplateLoaded".Translate(template.name), MessageTypeDefOf.SilentInput, historical: false);
+    }
+
+    // The template's name, numbered when a policy of that kind already has it, as the game numbers new policies.
+    private static string UniqueLabel(string name, string kind)
+    {
+        List<Policy> existing = Existing(kind);
+        string label = name;
+        for (int i = 2; existing.Any(policy => policy.label == label); i++)
+        {
+            label = name + " " + i;
+        }
+
+        return label;
+    }
+
+    private static List<Policy> Existing(string kind)
+    {
+        Game game = Current.Game;
+        return kind switch
+        {
+            nameof(ApparelPolicy) => game.outfitDatabase.AllOutfits.Cast<Policy>().ToList(),
+            nameof(FoodPolicy) => game.foodRestrictionDatabase.AllFoodRestrictions.Cast<Policy>().ToList(),
+            nameof(DrugPolicy) => game.drugPolicyDatabase.AllPolicies.Cast<Policy>().ToList(),
+            nameof(ReadingPolicy) => game.readingPolicyDatabase.AllReadingPolicies.Cast<Policy>().ToList(),
+            _ => new List<Policy>()
+        };
     }
 
     private static Policy? Create(string kind)

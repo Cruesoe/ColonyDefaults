@@ -1,8 +1,7 @@
-using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 // One saved bill, by defName and name only, so it carries between games; a specific pawn restriction is never kept.
 public class BillRecord : IExposable
@@ -17,12 +16,7 @@ public class BillRecord : IExposable
     public bool nonMechsOnly;
     public string? style;
     public bool globalStyle = true;
-
-    public List<string> allowedIngredients = new List<string>();
-    // Every special filter's state when saved; filters added by mods later keep the recipe's default.
-    public Dictionary<string, bool> specialFilters = new Dictionary<string, bool>();
-    public FloatRange filterHitPoints = FloatRange.ZeroToOne;
-    public QualityRange filterQuality = QualityRange.All;
+    public FilterRecord ingredients = new FilterRecord();
 
     // Null for a bill that isn't a production bill.
     public string? repeatMode;
@@ -52,10 +46,7 @@ public class BillRecord : IExposable
         Scribe_Values.Look(ref nonMechsOnly, "nonMechsOnly");
         Scribe_Values.Look(ref style, "style");
         Scribe_Values.Look(ref globalStyle, "globalStyle", true);
-        Scribe_Collections.Look(ref allowedIngredients, "allowedIngredients", LookMode.Value);
-        Scribe_Collections.Look(ref specialFilters, "specialFilters", LookMode.Value, LookMode.Value);
-        Scribe_Values.Look(ref filterHitPoints, "filterHitPoints", FloatRange.ZeroToOne);
-        Scribe_Values.Look(ref filterQuality, "filterQuality", QualityRange.All);
+        ingredients.ExposeFields("allowedIngredients", "specialFilters", "filterHitPoints", "filterQuality");
         Scribe_Values.Look(ref repeatMode, "repeatMode");
         Scribe_Values.Look(ref repeatCount, "repeatCount", 1);
         Scribe_Values.Look(ref targetCount, "targetCount", 10);
@@ -69,7 +60,5 @@ public class BillRecord : IExposable
         Scribe_Values.Look(ref storeMode, "storeMode");
         Scribe_Values.Look(ref storeGroup, "storeGroup");
         Scribe_Values.Look(ref includeGroup, "includeGroup");
-        allowedIngredients ??= new List<string>();
-        specialFilters ??= new Dictionary<string, bool>();
     }
 }

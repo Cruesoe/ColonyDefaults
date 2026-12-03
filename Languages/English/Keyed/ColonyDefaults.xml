@@ -142,7 +142,6 @@
   <ColonyDefaults_TemplateNoneHere>none can be made here</ColonyDefaults_TemplateNoneHere>
   <ColonyDefaults_TemplateDelete>Delete a template...</ColonyDefaults_TemplateDelete>
   <ColonyDefaults_TemplateName>Template name</ColonyDefaults_TemplateName>
-  <ColonyDefaults_TemplateReplace>A bill template called "{0}" already exists. Replace it with this bench's bills?</ColonyDefaults_TemplateReplace>
   <ColonyDefaults_TemplateSaved>Saved {1} bills as the template "{0}".</ColonyDefaults_TemplateSaved>
   <ColonyDefaults_TemplateLoaded>Added {0} bills from "{1}".</ColonyDefaults_TemplateLoaded>
   <ColonyDefaults_TemplateSkipped>Skipped: {0}.</ColonyDefaults_TemplateSkipped>

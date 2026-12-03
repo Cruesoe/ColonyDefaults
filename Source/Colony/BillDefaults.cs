@@ -1,6 +1,6 @@
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
 public class BillDefaults : IExposable
 {

@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
-// Named templates of one kind, kept in the mod settings.
 public sealed class TemplateStore<T> where T : SavedTemplate
 {
     private readonly Func<List<T>> list;
@@ -15,30 +14,17 @@ public sealed class TemplateStore<T> where T : SavedTemplate
 
     public List<T> All => list();
 
-    public T? Named(string name)
-    {
-        List<T> all = All;
-        for (int i = 0; i < all.Count; i++)
-        {
-            if (all[i].name == name)
-            {
-                return all[i];
-            }
-        }
-
-        return null;
-    }
-
     public void Put(T template)
     {
-        T? existing = Named(template.name);
-        if (existing != null)
+        List<T> all = All;
+        int index = all.FindIndex(existing => existing.SameSlot(template));
+        if (index >= 0)
         {
-            All[All.IndexOf(existing)] = template;
+            all[index] = template;
         }
         else
         {
-            All.Add(template);
+            all.Add(template);
         }
 
         SavedTemplate.Revision++;

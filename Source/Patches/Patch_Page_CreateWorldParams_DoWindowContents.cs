@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
+using ColonyDefaults.NewGame;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 [HarmonyPatch(typeof(Page_CreateWorldParams), nameof(Page_CreateWorldParams.DoWindowContents))]
 public static class Patch_Page_CreateWorldParams_DoWindowContents
@@ -29,8 +30,8 @@ public static class Patch_Page_CreateWorldParams_DoWindowContents
         NewFactionOffer.OpenPending();
 
         Rect button = NewGameDefaults.ButtonRect(rect);
-        TooltipHandler.TipRegion(button, Texts.SetWorldDefaultTip);
-        if (!Widgets.ButtonText(button, Texts.SetAsDefault))
+        TooltipHandler.TipRegion(button, Texts.Get("ColonyDefaults_SetWorldDefaultTip"));
+        if (!Widgets.ButtonText(button, Texts.Get("ColonyDefaults_SetAsDefault")))
         {
             return;
         }

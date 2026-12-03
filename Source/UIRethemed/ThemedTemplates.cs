@@ -2,6 +2,8 @@ using System;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ColonyDefaults;
+using ColonyDefaults.Colony;
+using ColonyDefaults.Templates;
 using HarmonyLib;
 using UIRethemed.Core;
 using UnityEngine;
@@ -57,11 +59,10 @@ public static class ThemedTemplates
         }
     }
 
-    // Left of the window's 160 wide close button.
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static void DrawAreasButton(Rect footer, Map map)
     {
-        string label = Texts.SetAsDefault;
+        string label = Texts.Get("ColonyDefaults_SetAsDefault");
         float width = CoreWidgets.ButtonWidth(label, false);
         Rect button = new Rect(footer.xMax - 160f - Gap - width, footer.y, width, footer.height);
         if (CoreWidgets.Button(button, label, null, null, true, Texts.Get("ColonyDefaults_SetAreaDefaultsTip"), GameFont.Small, null, false, true))
@@ -81,7 +82,6 @@ public static class ThemedTemplates
         return __exception;
     }
 
-    // Takes room from the right of the add operation button for the templates button.
     private static void AddOperationPrefix(ref Rect rect)
     {
         Pawn? pawn = operationsPawn;

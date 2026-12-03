@@ -1,6 +1,6 @@
 using RimWorld;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
 public static class PlaySettingsDefaults
 {

@@ -1,7 +1,8 @@
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using RimWorld;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 [HarmonyPatch(typeof(BillUtility), nameof(BillUtility.MakeNewBill))]
 public static class Patch_BillUtility_MakeNewBill

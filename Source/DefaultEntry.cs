@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Colony;
+using ColonyDefaults.NewGame;
 using Verse;
 
 namespace ColonyDefaults;
 
-// One default as the settings pages show it: an on/off switch and its saved values, which can be cleared.
 public class DefaultEntry
 {
     public readonly string labelKey;
@@ -16,7 +18,6 @@ public class DefaultEntry
     private readonly PawnDefault? pawnDefault;
     public readonly List<DefaultOption> options;
 
-    // A default without isSet and clear has no saved values to clear, only its options.
     private DefaultEntry(string labelKey, string tipKey, Func<bool> getOn, Action<bool> setOn, Func<bool>? isSet, Action? clear, PawnDefault? pawnDefault = null, List<DefaultOption>? options = null)
     {
         this.labelKey = labelKey;
@@ -114,8 +115,15 @@ public class DefaultEntry
             min = -50f,
             max = 50f,
             usual = 21f,
+            stepFunc = TemperatureStep,
             format = value => value.ToStringTemperature("F0")
         };
+    }
+
+    // One degree in the unit the player reads; stored values stay in Celsius.
+    private static float TemperatureStep()
+    {
+        return Prefs.TemperatureMode == TemperatureDisplayMode.Fahrenheit ? 5f / 9f : 1f;
     }
 
     private static List<(string label, Def? icon, bool on, Action pick)> PlantChoices()

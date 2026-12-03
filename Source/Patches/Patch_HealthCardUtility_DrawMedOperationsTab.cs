@@ -1,9 +1,10 @@
+using ColonyDefaults.Templates;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 [HarmonyPatch(typeof(HealthCardUtility), "DrawMedOperationsTab")]
 public static class Patch_HealthCardUtility_DrawMedOperationsTab

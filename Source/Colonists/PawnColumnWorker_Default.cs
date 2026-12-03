@@ -2,9 +2,8 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
-// Bright when the pawn matches the saved default; slave rows use the slave default.
 public abstract class PawnColumnWorker_Default : PawnColumnWorker
 {
     private const float IconSize = 20f;

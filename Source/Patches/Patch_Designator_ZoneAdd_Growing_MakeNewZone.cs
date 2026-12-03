@@ -1,8 +1,9 @@
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 [HarmonyPatch(typeof(Designator_ZoneAdd_Growing), "MakeNewZone")]
 public static class Patch_Designator_ZoneAdd_Growing_MakeNewZone

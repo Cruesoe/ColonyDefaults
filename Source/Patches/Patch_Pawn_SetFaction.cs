@@ -1,7 +1,9 @@
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Pawns switching into the player faction (recruits, slaves, refugees); a prisoner here is being enslaved and keeps the slave medical default.
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.SetFaction))]

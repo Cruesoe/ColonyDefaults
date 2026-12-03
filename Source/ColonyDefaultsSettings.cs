@@ -1,4 +1,8 @@
 using System.Collections.Generic;
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Colony;
+using ColonyDefaults.NewGame;
+using ColonyDefaults.Templates;
 using Verse;
 
 namespace ColonyDefaults;

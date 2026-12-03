@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 // A thing filter by defName; special filters added by mods after saving keep their current state when restored.
 public class FilterRecord : IExposable
@@ -71,10 +71,16 @@ public class FilterRecord : IExposable
 
     public void ExposeData()
     {
-        Scribe_Collections.Look(ref allowed, "allowed", LookMode.Value);
-        Scribe_Collections.Look(ref specialFilters, "specialFilters", LookMode.Value, LookMode.Value);
-        Scribe_Values.Look(ref hitPoints, "hitPoints", FloatRange.ZeroToOne);
-        Scribe_Values.Look(ref quality, "quality", QualityRange.All);
+        ExposeFields("allowed", "specialFilters", "hitPoints", "quality");
+    }
+
+    // Saves the fields directly into the owner's node; bill records keep their own labels.
+    public void ExposeFields(string allowedLabel, string specialLabel, string hitPointsLabel, string qualityLabel)
+    {
+        Scribe_Collections.Look(ref allowed, allowedLabel, LookMode.Value);
+        Scribe_Collections.Look(ref specialFilters, specialLabel, LookMode.Value, LookMode.Value);
+        Scribe_Values.Look(ref hitPoints, hitPointsLabel, FloatRange.ZeroToOne);
+        Scribe_Values.Look(ref quality, qualityLabel, QualityRange.All);
         allowed ??= new List<string>();
         specialFilters ??= new Dictionary<string, bool>();
     }

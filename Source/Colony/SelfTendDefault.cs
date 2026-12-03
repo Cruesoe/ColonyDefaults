@@ -1,15 +1,15 @@
+using ColonyDefaults.Colonists;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
-// Turns self-tend on for joining colonists and slaves whose Medicine skill is at least the set level; pawns who can't doctor are skipped, as the health tab does.
 public static class SelfTendDefault
 {
     public static void ApplyToJoiner(Pawn pawn)
     {
         ColonyDefaultsSettings settings = ColonyDefaultsMod.Settings;
-        if (!settings.applySelfTend || !NewColonistDefaults.IsColonyHumanlike(pawn) || pawn.playerSettings == null || pawn.skills == null || pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor))
+        if (!settings.applySelfTend || !NewColonistDefaults.GetsJoinDefaults(pawn) || pawn.playerSettings == null || pawn.skills == null || pawn.WorkTypeIsDisabled(WorkTypeDefOf.Doctor))
         {
             return;
         }

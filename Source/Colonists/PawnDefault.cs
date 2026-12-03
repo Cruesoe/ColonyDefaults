@@ -1,6 +1,6 @@
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 // One for colonists and one for slaves; a joining slave gets the colonist default when no slave default is set.
 public abstract class PawnDefault
@@ -42,7 +42,7 @@ public abstract class PawnDefault
 
     public void ApplyToJoiner(Pawn pawn)
     {
-        if (!Enabled)
+        if (!Enabled || !NewColonistDefaults.GetsJoinDefaults(pawn))
         {
             return;
         }

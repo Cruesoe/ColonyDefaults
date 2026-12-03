@@ -4,7 +4,6 @@ using Verse;
 
 namespace ColonyDefaults;
 
-// A value under a default on the settings pages: a tick, a slider or a choice from a list.
 public class DefaultOption
 {
     public enum Kind
@@ -26,6 +25,8 @@ public class DefaultOption
     public float min;
     public float max;
     public float step = 1f;
+    // Replaces step when set, for values whose step depends on a game preference.
+    public Func<float>? stepFunc;
     public float usual;
     public Func<float, string> format = value => value.ToString();
 
@@ -34,6 +35,8 @@ public class DefaultOption
     public Func<List<(string label, Def? icon, bool on, Action pick)>> choices = () => new List<(string, Def?, bool, Action)>();
     // Phosphor icon name for the UI Rethemed page.
     public string iconName = "list";
+
+    public float Step => stepFunc?.Invoke() ?? step;
 
     // Text as a delegate made once, for slider widgets that take one every frame.
     public readonly Func<float, string> textFunc;
@@ -49,7 +52,6 @@ public class DefaultOption
         textFunc = Text;
     }
 
-    // Formatted only when the value changes, so draw code doesn't build the text every frame.
     public string Text(float value)
     {
         if (value != lastValue)

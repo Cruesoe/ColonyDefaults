@@ -1,7 +1,8 @@
+using ColonyDefaults.Colony;
 using HarmonyLib;
 using RimWorld;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Only a building that has never had a target temperature; reinstalled and loaded ones keep theirs.
 [HarmonyPatch(typeof(CompTempControl), nameof(CompTempControl.PostSpawnSetup))]

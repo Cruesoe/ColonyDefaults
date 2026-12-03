@@ -1,7 +1,7 @@
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 public class DrugRecord : IExposable
 {

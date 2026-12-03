@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 public class AssignmentsDefault : PawnDefault
 {
@@ -24,7 +24,7 @@ public class AssignmentsDefault : PawnDefault
     // A prisoner being enslaved keeps the slave medical default the game gives them.
     public void ApplyToJoiner(Pawn pawn, bool includeMedicalCare)
     {
-        if (!Enabled)
+        if (!Enabled || !NewColonistDefaults.GetsJoinDefaults(pawn))
         {
             return;
         }
@@ -188,7 +188,6 @@ public class AssignmentsDefault : PawnDefault
 
         if (pawn.inventoryStock != null)
         {
-            // Only groups that differ get an entry.
             foreach (InventoryStockGroupDef group in DefDatabase<InventoryStockGroupDef>.AllDefsListForReading)
             {
                 ReadStock(pawn.inventoryStock, group, out ThingDef? currentThing, out int currentCount);

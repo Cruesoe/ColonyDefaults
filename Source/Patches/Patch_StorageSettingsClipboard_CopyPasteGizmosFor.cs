@@ -1,11 +1,11 @@
 using System.Collections.Generic;
+using ColonyDefaults.Templates;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
-// Every stockpile and storage building that shows the copy and paste settings buttons.
 [HarmonyPatch(typeof(StorageSettingsClipboard), nameof(StorageSettingsClipboard.CopyPasteGizmosFor))]
 public static class Patch_StorageSettingsClipboard_CopyPasteGizmosFor
 {

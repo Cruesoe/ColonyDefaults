@@ -3,7 +3,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 // Stored as TimeAssignmentDef defNames; unknown names apply as Anything.
 public class ScheduleDefault : PawnDefault

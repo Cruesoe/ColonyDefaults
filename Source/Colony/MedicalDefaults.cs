@@ -6,9 +6,8 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
-// The default medical care levels in the game's medical defaults window, applied when a new game's play settings are made.
 public static class MedicalDefaults
 {
     private const float ButtonWidth = 120f;
@@ -62,13 +61,12 @@ public static class MedicalDefaults
         Messages.Message("ColonyDefaults_MedicalDefaultsSaved".Translate(), MessageTypeDefOf.PositiveEvent, historical: false);
     }
 
-    // Bottom left, level with the window's OK button.
     public static void DrawButton(Rect inRect)
     {
         Rect button = new Rect(inRect.x, inRect.yMax - Window.CloseButSize.y + 3f, ButtonWidth, Window.CloseButSize.y);
         Text.Font = GameFont.Small;
         TooltipHandler.TipRegion(button, Texts.Get("ColonyDefaults_SetMedicalDefaultsTip"));
-        if (Widgets.ButtonText(button, Texts.SetAsDefault))
+        if (Widgets.ButtonText(button, Texts.Get("ColonyDefaults_SetAsDefault")))
         {
             SaveCurrent();
         }

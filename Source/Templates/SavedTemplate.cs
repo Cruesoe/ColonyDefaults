@@ -1,6 +1,6 @@
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 public abstract class SavedTemplate : IExposable
 {
@@ -13,6 +13,9 @@ public abstract class SavedTemplate : IExposable
 
     // Translation key for the "name (n things)" row on the settings page.
     public abstract string RowKey { get; }
+
+    // Saving a template over one in the same slot replaces it.
+    public virtual bool SameSlot(SavedTemplate other) => other.name == name;
 
     public virtual void ExposeData()
     {

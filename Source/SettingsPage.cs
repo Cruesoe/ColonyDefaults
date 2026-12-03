@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ColonyDefaults.Templates;
 using UnityEngine;
 using Verse;
 
@@ -113,7 +114,7 @@ public static class SettingsPage
                 Text.Anchor = TextAnchor.UpperLeft;
                 float current = option.getFloat();
                 Rect slider = inner.RightHalf();
-                float picked = Widgets.HorizontalSlider(new Rect(slider.x, slider.y + 4f, slider.width, slider.height - 4f), current, option.min, option.max, true, option.Text(current), null, null, option.step);
+                float picked = Widgets.HorizontalSlider(new Rect(slider.x, slider.y + 4f, slider.width, slider.height - 4f), current, option.min, option.max, true, option.Text(current), null, null, option.Step);
                 if (picked != current)
                 {
                     option.setFloat(picked);
@@ -139,7 +140,6 @@ public static class SettingsPage
         }
     }
 
-    // An indented "<label>: saved/none" line with a Clear button; true when Clear is clicked. A disabled row is greyed with a tooltip naming what it needs.
     private static bool ClearRow(string labelKey, bool isSet, bool enabled, string? disabledTipKey)
     {
         Rect row = listing.GetRect(RowHeight);

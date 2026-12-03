@@ -1,8 +1,9 @@
+using ColonyDefaults.Colonists;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Runs once, when a pawn first becomes able to work for the colony; after UI Rethemed - Work's passion-based start priorities.
 [HarmonyPatch(typeof(Pawn_WorkSettings), nameof(Pawn_WorkSettings.EnableAndInitialize))]

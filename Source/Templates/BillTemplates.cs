@@ -1,27 +1,32 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 public static class BillTemplates
 {
-    public static List<BillTemplate> All => ColonyDefaultsMod.Settings.billTemplates;
-
-    public static BillTemplate? Named(string name)
+    public static void OpenMenu(Building_WorkTable table)
     {
-        for (int i = 0; i < All.Count; i++)
-        {
-            if (All[i].name == name)
-            {
-                return All[i];
-            }
-        }
-
-        return null;
+        List<BillTemplate> templates = TemplateLibrary.Bills.All
+            .OrderByDescending(template => template.bench == table.def.defName)
+            .ThenBy(template => template.name)
+            .ToList();
+        bool full = table.billStack.Count >= BillStack.MaxCount;
+        TemplateMenu.Open(
+            Texts.Get("ColonyDefaults_BillTemplates"),
+            "ColonyDefaults_TemplateSave".Translate(),
+            table.billStack.Count == 0 ? "ColonyDefaults_TemplateNoBills".Translate().ToString() : null,
+            name => Save(name, table),
+            table.def.LabelCap,
+            templates,
+            template => "ColonyDefaults_TemplateLoad".Translate(template.name, UsableCount(template, table), template.bills.Count),
+            template => full ? "ColonyDefaults_TemplateFull".Translate().ToString() : UsableCount(template, table) == 0 ? "ColonyDefaults_TemplateNoneHere".Translate().ToString() : null,
+            template => Load(template, table));
     }
 
-    public static void Save(string name, Building_WorkTable table)
+    private static void Save(string name, Building_WorkTable table)
     {
         BillTemplate template = new BillTemplate { name = name, bench = table.def.defName };
         foreach (Bill bill in table.billStack.Bills)
@@ -32,35 +37,17 @@ public static class BillTemplates
             }
         }
 
-        BillTemplate? existing = Named(name);
-        if (existing != null)
-        {
-            All[All.IndexOf(existing)] = template;
-        }
-        else
-        {
-            All.Add(template);
-        }
-
-        SavedTemplate.Revision++;
-        ColonyDefaultsMod.Save();
+        TemplateLibrary.Bills.Put(template);
         Messages.Message("ColonyDefaults_TemplateSaved".Translate(name, template.bills.Count), MessageTypeDefOf.SilentInput, historical: false);
     }
 
-    public static void Delete(BillTemplate template)
-    {
-        All.Remove(template);
-        SavedTemplate.Revision++;
-        ColonyDefaultsMod.Save();
-    }
-
-    public static bool Usable(BillRecord record, Building_WorkTable table, out RecipeDef? recipe)
+    private static bool Usable(BillRecord record, Building_WorkTable table, out RecipeDef? recipe)
     {
         recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(record.recipe);
         return recipe != null && table.def.AllRecipes.Contains(recipe) && recipe.AvailableNow && recipe.AvailableOnNow(table);
     }
 
-    public static int UsableCount(BillTemplate template, Building_WorkTable table)
+    private static int UsableCount(BillTemplate template, Building_WorkTable table)
     {
         int count = 0;
         foreach (BillRecord record in template.bills)
@@ -75,7 +62,7 @@ public static class BillTemplates
     }
 
     // Appends after the bench's own bills; bills the bench can't make, or past the bill limit, are skipped and named.
-    public static void Load(BillTemplate template, Building_WorkTable table)
+    private static void Load(BillTemplate template, Building_WorkTable table)
     {
         int added = 0;
         List<string> skipped = new List<string>();
@@ -119,18 +106,7 @@ public static class BillTemplates
 
         if (bill.ingredientFilter != null)
         {
-            foreach (ThingDef def in bill.ingredientFilter.AllowedThingDefs)
-            {
-                record.allowedIngredients.Add(def.defName);
-            }
-
-            foreach (SpecialThingFilterDef special in DefDatabase<SpecialThingFilterDef>.AllDefsListForReading)
-            {
-                record.specialFilters[special.defName] = bill.ingredientFilter.Allows(special);
-            }
-
-            record.filterHitPoints = bill.ingredientFilter.AllowedHitPointsPercents;
-            record.filterQuality = bill.ingredientFilter.AllowedQualityLevels;
+            record.ingredients = FilterRecord.Capture(bill.ingredientFilter);
         }
 
         if (bill is Bill_Production production)
@@ -183,7 +159,10 @@ public static class BillTemplates
         }
 
         bill.globalStyle = record.globalStyle;
-        RestoreFilter(bill, record);
+        if (bill.ingredientFilter != null)
+        {
+            record.ingredients.Restore(bill.ingredientFilter, bill.recipe.fixedIngredientFilter);
+        }
 
         if (bill is not Bill_Production production || record.repeatMode == null)
         {
@@ -225,46 +204,6 @@ public static class BillTemplates
         {
             production.SetIncludeGroup(include);
         }
-    }
-
-    private static void RestoreFilter(Bill bill, BillRecord record)
-    {
-        ThingFilter? filter = bill.ingredientFilter;
-        if (filter == null)
-        {
-            return;
-        }
-
-        HashSet<string> wanted = new HashSet<string>(record.allowedIngredients);
-        foreach (ThingDef def in new List<ThingDef>(filter.AllowedThingDefs))
-        {
-            if (!wanted.Contains(def.defName))
-            {
-                filter.SetAllow(def, false);
-            }
-        }
-
-        ThingFilter? fixedFilter = bill.recipe.fixedIngredientFilter;
-        foreach (string defName in record.allowedIngredients)
-        {
-            ThingDef? def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (def != null && (fixedFilter == null || fixedFilter.Allows(def)))
-            {
-                filter.SetAllow(def, true);
-            }
-        }
-
-        foreach (KeyValuePair<string, bool> entry in record.specialFilters)
-        {
-            SpecialThingFilterDef? special = DefDatabase<SpecialThingFilterDef>.GetNamedSilentFail(entry.Key);
-            if (special != null)
-            {
-                filter.SetAllow(special, entry.Value);
-            }
-        }
-
-        filter.AllowedHitPointsPercents = record.filterHitPoints;
-        filter.AllowedQualityLevels = record.filterQuality;
     }
 
     private static string? GroupLabel(ISlotGroup? group)

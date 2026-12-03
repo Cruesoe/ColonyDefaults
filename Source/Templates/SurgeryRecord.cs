@@ -1,6 +1,6 @@
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 // One queued operation; the body part by def and label, matched against the target pawn's parts when loaded.
 public class SurgeryRecord : IExposable

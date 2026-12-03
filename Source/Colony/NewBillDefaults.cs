@@ -3,9 +3,8 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
-// Where new production bills store their products, their ingredient radius and skill range. Mech gestation bills are left alone.
 public static class NewBillDefaults
 {
     private const float ButtonWidth = 160f;
@@ -50,7 +49,6 @@ public static class NewBillDefaults
         Messages.Message("ColonyDefaults_BillDefaultsSaved".Translate(), MessageTypeDefOf.PositiveEvent, historical: false);
     }
 
-    // Bottom right, level with the window's close button.
     public static void DrawButton(Rect inRect, Bill_Production bill)
     {
         if (bill is Bill_Mech)
@@ -61,7 +59,7 @@ public static class NewBillDefaults
         Rect button = new Rect(inRect.xMax - ButtonWidth, inRect.yMax - Window.CloseButSize.y + 3f, ButtonWidth, Window.CloseButSize.y);
         Text.Font = GameFont.Small;
         TooltipHandler.TipRegion(button, Texts.Get("ColonyDefaults_SetBillDefaultsTip"));
-        if (Widgets.ButtonText(button, Texts.SetAsDefault))
+        if (Widgets.ButtonText(button, Texts.Get("ColonyDefaults_SetAsDefault")))
         {
             SaveFrom(bill);
         }

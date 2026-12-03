@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Reflection;
+using ColonyDefaults.Templates;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Each policy window's own override, since the shared generic base method can't be patched per window.
 [HarmonyPatch]

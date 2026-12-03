@@ -3,9 +3,8 @@ using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
-// The plant new growing zones start with, when it can be sown in the ground and its research is done; otherwise the game's own choice.
 public static class PlantDefault
 {
     private static ThingDef? cached;
@@ -37,7 +36,6 @@ public static class PlantDefault
         zone.SetPlantDefToGrow(plant);
     }
 
-    // Every plant that can be sown in a growing zone, by label; built when the choice opens.
     public static List<ThingDef> Choices()
     {
         return DefDatabase<ThingDef>.AllDefsListForReading

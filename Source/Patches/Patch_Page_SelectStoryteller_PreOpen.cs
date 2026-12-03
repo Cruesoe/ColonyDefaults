@@ -1,8 +1,9 @@
+using ColonyDefaults.NewGame;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Applies only while no difficulty is chosen, so going Back then Next keeps the player's edits.
 [HarmonyPatch(typeof(Page_SelectStoryteller), nameof(Page_SelectStoryteller.PreOpen))]

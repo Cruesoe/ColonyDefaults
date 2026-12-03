@@ -4,9 +4,8 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
-// Named allowed areas, by label and color, made on every new player home map in place of the game's single unnamed one.
 public static class AreaDefaults
 {
     private const float ButtonWidth = 120f;
@@ -20,7 +19,6 @@ public static class AreaDefaults
         ColonyDefaultsMod.Settings.defaultAreas = null;
     }
 
-    // Areas are left empty; the player draws them on the map.
     public static void Apply(AreaManager manager)
     {
         List<AreaRecord>? saved = ColonyDefaultsMod.Settings.defaultAreas;
@@ -69,13 +67,12 @@ public static class AreaDefaults
         Messages.Message("ColonyDefaults_AreaDefaultsSaved".Translate(saved.Count), MessageTypeDefOf.PositiveEvent, historical: false);
     }
 
-    // Bottom left, level with the window's close button.
     public static void DrawButton(Rect inRect, Map map)
     {
         Rect button = new Rect(inRect.x, inRect.yMax - Window.CloseButSize.y + 3f, ButtonWidth, Window.CloseButSize.y);
         Text.Font = GameFont.Small;
         TooltipHandler.TipRegion(button, Texts.Get("ColonyDefaults_SetAreaDefaultsTip"));
-        if (Widgets.ButtonText(button, Texts.SetAsDefault))
+        if (Widgets.ButtonText(button, Texts.Get("ColonyDefaults_SetAsDefault")))
         {
             SaveCurrent(map);
         }

@@ -1,8 +1,7 @@
 using RimWorld;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colony;
 
-// Starting target temperature for newly built coolers and heaters (and buildings derived from them).
 public static class TemperatureDefaults
 {
     public static void Apply(CompTempControl comp)

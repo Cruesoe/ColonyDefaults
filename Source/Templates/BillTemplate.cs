@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 public class BillTemplate : SavedTemplate
 {

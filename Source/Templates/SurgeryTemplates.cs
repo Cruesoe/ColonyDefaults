@@ -4,7 +4,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 public static class SurgeryTemplates
 {
@@ -123,7 +123,6 @@ public static class SurgeryTemplates
         return true;
     }
 
-    // Appends after the pawn's own operations, past the bill limit nothing is added.
     private static void Load(SurgeryTemplate template, Pawn pawn)
     {
         int added = 0;

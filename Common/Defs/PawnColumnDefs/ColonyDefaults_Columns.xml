@@ -3,17 +3,17 @@
 
   <PawnColumnDef>
     <defName>ColonyDefaults_Schedule</defName>
-    <workerClass>ColonyDefaults.PawnColumnWorker_DefaultSchedule</workerClass>
+    <workerClass>ColonyDefaults.Colonists.PawnColumnWorker_DefaultSchedule</workerClass>
   </PawnColumnDef>
 
   <PawnColumnDef>
     <defName>ColonyDefaults_WorkPriorities</defName>
-    <workerClass>ColonyDefaults.PawnColumnWorker_DefaultWorkPriorities</workerClass>
+    <workerClass>ColonyDefaults.Colonists.PawnColumnWorker_DefaultWorkPriorities</workerClass>
   </PawnColumnDef>
 
   <PawnColumnDef>
     <defName>ColonyDefaults_Assignments</defName>
-    <workerClass>ColonyDefaults.PawnColumnWorker_DefaultAssignments</workerClass>
+    <workerClass>ColonyDefaults.Colonists.PawnColumnWorker_DefaultAssignments</workerClass>
   </PawnColumnDef>
 
 </Defs>

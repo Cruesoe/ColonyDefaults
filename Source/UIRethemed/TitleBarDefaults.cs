@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ColonyDefaults;
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Templates;
 using HarmonyLib;
 using RimWorld;
 using UIRethemed.Core;
@@ -55,7 +57,6 @@ public static class TitleBarDefaults
         Hook(harmony, "UIRethemed.Assign.PolicyWindow", nameof(EnterPolicy), "Frame");
     }
 
-    // Each window's own title bar method; skipped when that UI Rethemed mod isn't active.
     private static void Hook(Harmony harmony, string typeName, string prefix, string methodName = "TitleBar")
     {
         Type? type = AccessTools.TypeByName(typeName);

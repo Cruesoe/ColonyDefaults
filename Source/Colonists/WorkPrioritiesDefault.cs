@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 // Keyed by WorkTypeDef defName; work types that no longer exist or the pawn can't do are skipped.
 public class WorkPrioritiesDefault : PawnDefault
