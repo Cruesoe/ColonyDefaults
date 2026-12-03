@@ -1,4 +1,3 @@
-using ColonyDefaults.Templates;
 using UnityEngine;
 using Verse;
 
