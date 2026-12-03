@@ -28,6 +28,7 @@ public static class Patch_PawnComponentsUtility_AddAndRemoveDynamicComponents
         if (__state.noOutfits && pawn.outfits != null)
         {
             PawnDefault.Assignments.ApplyToJoiner(pawn, true);
+            SelfTendDefault.ApplyToJoiner(pawn);
         }
     }
 }

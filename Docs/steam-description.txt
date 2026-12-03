@@ -1,6 +1,6 @@
-[b]Save your favorite new-game settings, colonist settings and workbench bills once, and have them ready in every colony you start.[/b]
+[b]Save your favorite new-game settings, colonist settings, bills, policies, storage and operations once, and have them ready in every colony you start.[/b]
 
-Every new colony starts the same way: pick the storyteller, set up the world, fix everyone's schedule and work, then rebuild the same bills on every bench. This mod remembers all of it for you.
+Every new colony starts the same way: pick the storyteller, set up the world, fix everyone's schedule and work, rebuild the same policies and stockpiles, then the same bills on every bench. This mod remembers all of it for you.
 
 [h2]New game defaults[/h2]
 [list]
@@ -9,6 +9,8 @@ Every new colony starts the same way: pick the storyteller, set up the world, fi
 [*]Saved choices are filled in the next time you start a game, and you can still change them before you begin.
 [*]Factions added by mods since you saved your world default are offered when the world page opens.
 [*]A Set as default button in the quest reward preferences window saves your Accept goodwill and Accept honor choices by faction type.
+[*]A Set as default button in the default medical care window saves the care level for colonists, prisoners, slaves, animals, guests and the rest.
+[*]Choose whether new games start with auto home area, auto rebuild and manual work priorities on.
 [/list]
 
 [h2]Colonist defaults[/h2]
@@ -18,6 +20,15 @@ Every new colony starts the same way: pick the storyteller, set up the world, fi
 [*]Every colonist who joins afterwards starts with the defaults, whether recruited, rescued or wandering in.
 [*]Assignments cover hostility response, medical care, apparel, food, drug and reading policies, and carried items. Policies are matched by name.
 [*]Slaves can have their own defaults; slaves without one get the colonist default.
+[*]Self-tend: new colonists with at least the Medicine skill you choose join with self-tend on.
+[/list]
+
+[h2]Colony defaults[/h2]
+[list]
+[*][b]Allowed areas[/b]: a Set as default button in the manage areas window saves your areas' names and colors. Every new home map starts with them, empty and ready to draw.
+[*][b]New bills[/b]: a Set as default button in the bill details window saves where the bill stores its products, its ingredient radius and its skill range. Every new bill starts that way.
+[*][b]Coolers and heaters[/b]: newly built ones start at the target temperatures you choose.
+[*][b]Growing zones[/b]: new zones start with the plant you choose, once it's researched.
 [/list]
 
 [h2]Bill templates[/h2]
@@ -29,17 +40,25 @@ Every new colony starts the same way: pick the storyteller, set up the world, fi
 [*]Bills a bench can't make are skipped and named, and the load menu shows how many of each template's bills fit the bench.
 [/list]
 
+[h2]Policy, storage and surgery templates[/h2]
+[list]
+[*][b]Policies[/b]: a Templates button in the apparel, food, drug and reading policy windows saves the selected policy, and loads a template as a new policy.
+[*][b]Storage[/b]: a Storage templates button beside the copy and paste buttons of every stockpile and shelf saves its allowed items and priority, and loads a template onto everything selected.
+[*][b]Surgery[/b]: a small button beside Add bill on a pawn's operations tab saves their queued operations, and loads them onto any pawn. Body parts are matched by name, and operations a pawn can't have are skipped and named.
+[*]Templates are kept between games, like bill templates.
+[/list]
+
 [h2]Settings[/h2]
 [list]
-[*][b]Every default has its own switch[/b]: storyteller, world generation, quest rewards, schedule, work priorities, assignments and bill templates. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
+[*][b]Every default and template button has its own switch[/b]. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
 [*][b]Clear[/b]: forget any saved default, including the separate slave defaults.
-[*][b]Bill templates[/b]: delete saved templates.
+[*][b]Templates[/b]: see and delete every saved template.
 [*]The settings page takes on the UI Rethemed look when UI Rethemed - Core is active.
 [/list]
 
 [h2]Compatibility[/h2]
-Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url] mods: on UI Rethemed - Work, Schedule and Assign the default button sits beside the settings button on the title bar, and the settings page uses the UI Rethemed look. Works with Better Workbench Management.
-Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and bill-saving mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
+Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url] mods: on UI Rethemed - Work, Schedule and Assign the default button sits beside the settings button on the title bar, the template and Set as default buttons appear in UI Rethemed's policy, area and operations windows, and the settings page uses the UI Rethemed look. Works with Better Workbench Management.
+Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
 [h2]A note on AI[/h2]

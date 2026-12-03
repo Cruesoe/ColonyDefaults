@@ -113,14 +113,9 @@ public static class BillTemplateButton
         List<FloatMenuOption> options = new List<FloatMenuOption>();
         foreach (BillTemplate template in templates)
         {
-            options.Add(new FloatMenuOption(template.name, () => ConfirmDelete(template)));
+            options.Add(new FloatMenuOption(template.name, () => TemplateLibrary.ConfirmDelete(template)));
         }
 
         return options;
-    }
-
-    public static void ConfirmDelete(BillTemplate template)
-    {
-        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("ColonyDefaults_TemplateDeleteConfirm".Translate(template.name), () => BillTemplates.Delete(template), destructive: true));
     }
 }

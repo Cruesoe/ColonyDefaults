@@ -8,9 +8,6 @@ public static class BillTemplates
 {
     public static List<BillTemplate> All => ColonyDefaultsMod.Settings.billTemplates;
 
-    // Bumped whenever a template is saved or deleted, so cached labels know to rebuild.
-    public static int Revision;
-
     public static BillTemplate? Named(string name)
     {
         for (int i = 0; i < All.Count; i++)
@@ -45,7 +42,7 @@ public static class BillTemplates
             All.Add(template);
         }
 
-        Revision++;
+        SavedTemplate.Revision++;
         ColonyDefaultsMod.Save();
         Messages.Message("ColonyDefaults_TemplateSaved".Translate(name, template.bills.Count), MessageTypeDefOf.SilentInput, historical: false);
     }
@@ -53,7 +50,7 @@ public static class BillTemplates
     public static void Delete(BillTemplate template)
     {
         All.Remove(template);
-        Revision++;
+        SavedTemplate.Revision++;
         ColonyDefaultsMod.Save();
     }
 

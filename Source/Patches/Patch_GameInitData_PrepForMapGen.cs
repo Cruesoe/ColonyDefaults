@@ -13,6 +13,7 @@ public static class Patch_GameInitData_PrepForMapGen
         {
             PawnDefault.Schedule.ApplyToJoiner(pawn);
             PawnDefault.Assignments.ApplyToJoiner(pawn, true);
+            SelfTendDefault.ApplyToJoiner(pawn);
         }
     }
 }

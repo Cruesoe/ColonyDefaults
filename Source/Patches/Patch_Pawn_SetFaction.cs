@@ -22,5 +22,6 @@ public static class Patch_Pawn_SetFaction
 
         PawnDefault.Schedule.ApplyToJoiner(__instance);
         PawnDefault.Assignments.ApplyToJoiner(__instance, !__state.wasPrisoner);
+        SelfTendDefault.ApplyToJoiner(__instance);
     }
 }

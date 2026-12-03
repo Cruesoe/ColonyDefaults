@@ -9,15 +9,12 @@ public static class SettingsPage
 {
     private const float RowHeight = 30f;
     private const float ButtonWidth = 110f;
+    private const float ChoiceWidth = 200f;
     private const float Indent = 24f;
 
     private static readonly Listing_Standard listing = new Listing_Standard();
     private static Vector2 scroll;
     private static float viewHeight = 600f;
-
-    // Template row labels, rebuilt when a template is saved or deleted.
-    private static readonly List<string> templateRows = new List<string>();
-    private static int templateRevision = -1;
 
     private static ColonyDefaultsSettings Settings => ColonyDefaultsMod.Settings;
 
@@ -27,25 +24,29 @@ public static class SettingsPage
         Widgets.BeginScrollView(inRect, ref scroll, view);
         listing.Begin(view);
 
-        Heading("ColonyDefaults_NewGamesSection");
-        foreach (DefaultEntry entry in DefaultEntry.NewGame)
-        {
-            EntryRows(entry);
-        }
+        Section("ColonyDefaults_NewGamesSection", DefaultEntry.NewGame);
+        Section("ColonyDefaults_NewColonistsSection", DefaultEntry.NewColonists);
+        Section("ColonyDefaults_ColonySection", DefaultEntry.Colony);
 
-        Heading("ColonyDefaults_NewColonistsSection");
-        foreach (DefaultEntry entry in DefaultEntry.NewColonists)
-        {
-            EntryRows(entry);
-        }
-
-        Heading("ColonyDefaults_BillTemplatesSection");
-        listing.CheckboxLabeled(Texts.Get("ColonyDefaults_EnableBillTemplates"), ref Settings.enableBillTemplates, Texts.Get("ColonyDefaults_EnableBillTemplatesTip"));
+        Heading("ColonyDefaults_TemplatesSection");
+        Switch("ColonyDefaults_EnableBillTemplates", ref Settings.enableBillTemplates);
+        Switch("ColonyDefaults_EnablePolicyTemplates", ref Settings.enablePolicyTemplates);
+        Switch("ColonyDefaults_EnableStorageTemplates", ref Settings.enableStorageTemplates);
+        Switch("ColonyDefaults_EnableSurgeryTemplates", ref Settings.enableSurgeryTemplates);
         TemplateRows();
 
         viewHeight = listing.CurHeight + 12f;
         listing.End();
         Widgets.EndScrollView();
+    }
+
+    private static void Section(string key, List<DefaultEntry> entries)
+    {
+        Heading(key);
+        foreach (DefaultEntry entry in entries)
+        {
+            EntryRows(entry);
+        }
     }
 
     private static void Heading(string key)
@@ -57,12 +58,22 @@ public static class SettingsPage
         listing.GapLine(6f);
     }
 
+    private static void Switch(string key, ref bool on)
+    {
+        bool before = on;
+        listing.CheckboxLabeled(Texts.Get(key), ref on, Texts.Get(key + "Tip"));
+        if (on != before)
+        {
+            ColonyDefaultsMod.Save();
+        }
+    }
+
     private static void EntryRows(DefaultEntry entry)
     {
         bool on = entry.On;
         listing.CheckboxLabeled(Texts.Get(entry.labelKey), ref on, Texts.Get(entry.tipKey));
         entry.On = on;
-        if (ClearRow(entry.HasSlaveDefault ? "ColonyDefaults_ColonistDefault" : "ColonyDefaults_SavedDefault", entry.IsSet, true, null))
+        if (entry.CanClear && ClearRow(entry.HasSlaveDefault ? "ColonyDefaults_ColonistDefault" : "ColonyDefaults_SavedDefault", entry.IsSet, true, null))
         {
             entry.Clear();
         }
@@ -70,6 +81,61 @@ public static class SettingsPage
         if (entry.HasSlaveDefault && ClearRow("ColonyDefaults_SlaveDefault", entry.SlaveIsSet, ModsConfig.IdeologyActive, "ColonyDefaults_SlaveDefaultNeedsIdeology"))
         {
             entry.ClearSlave();
+        }
+
+        foreach (DefaultOption option in entry.options)
+        {
+            OptionRow(option);
+        }
+    }
+
+    private static void OptionRow(DefaultOption option)
+    {
+        Rect row = listing.GetRect(RowHeight);
+        Rect inner = new Rect(row.x + Indent, row.y, row.width - Indent, row.height);
+        string label = Texts.Get(option.labelKey);
+        TooltipHandler.TipRegion(row, Texts.Get(option.tipKey));
+        switch (option.kind)
+        {
+            case DefaultOption.Kind.Toggle:
+                bool value = option.getBool();
+                Widgets.CheckboxLabeled(inner, label, ref value);
+                if (value != option.getBool())
+                {
+                    option.setBool(value);
+                }
+
+                break;
+            case DefaultOption.Kind.Slider:
+                Rect name = inner.LeftHalf();
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(name, label);
+                Text.Anchor = TextAnchor.UpperLeft;
+                float current = option.getFloat();
+                Rect slider = inner.RightHalf();
+                float picked = Widgets.HorizontalSlider(new Rect(slider.x, slider.y + 4f, slider.width, slider.height - 4f), current, option.min, option.max, true, option.Text(current), null, null, option.step);
+                if (picked != current)
+                {
+                    option.setFloat(picked);
+                }
+
+                break;
+            case DefaultOption.Kind.Choice:
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(inner.x, inner.y, inner.width - ChoiceWidth - 8f, inner.height), label);
+                Text.Anchor = TextAnchor.UpperLeft;
+                if (Widgets.ButtonText(new Rect(inner.xMax - ChoiceWidth, inner.y + 2f, ChoiceWidth, inner.height - 4f), option.current()))
+                {
+                    List<FloatMenuOption> menu = new List<FloatMenuOption>();
+                    foreach ((string text, Def? icon, bool _, System.Action pick) in option.choices())
+                    {
+                        menu.Add(icon is ThingDef thing ? new FloatMenuOption(text, pick, thing) : new FloatMenuOption(text, pick));
+                    }
+
+                    Find.WindowStack.Add(new FloatMenu(menu));
+                }
+
+                break;
         }
     }
 
@@ -104,26 +170,10 @@ public static class SettingsPage
         return Widgets.ButtonText(button, Texts.Get("ColonyDefaults_Clear"), active: isSet) && isSet;
     }
 
-    public static List<string> TemplateLabels()
-    {
-        List<BillTemplate> templates = BillTemplates.All;
-        if (templateRevision != BillTemplates.Revision || templateRows.Count != templates.Count)
-        {
-            templateRevision = BillTemplates.Revision;
-            templateRows.Clear();
-            foreach (BillTemplate template in templates)
-            {
-                templateRows.Add("ColonyDefaults_TemplateRow".Translate(template.name, template.bills.Count));
-            }
-        }
-
-        return templateRows;
-    }
-
     private static void TemplateRows()
     {
-        List<BillTemplate> templates = BillTemplates.All;
-        List<string> labels = TemplateLabels();
+        List<SavedTemplate> templates = TemplateLibrary.Rows;
+        List<string> labels = TemplateLibrary.Labels;
         if (templates.Count == 0)
         {
             GUI.color = Widgets.InactiveColor;
@@ -145,7 +195,7 @@ public static class SettingsPage
             Text.Anchor = TextAnchor.UpperLeft;
             if (Widgets.ButtonText(new Rect(row.xMax - ButtonWidth, row.y + 2f, ButtonWidth, row.height - 4f), Texts.Get("ColonyDefaults_Delete")))
             {
-                BillTemplateButton.ConfirmDelete(templates[i]);
+                TemplateLibrary.ConfirmDelete(templates[i]);
             }
         }
     }
