@@ -50,13 +50,6 @@ It stays out of your way. There are no new tabs or windows to learn: just a smal
 [*]Templates are kept between games, like bill templates.
 [/list]
 
-[h2]Settings[/h2]
-[list]
-[*][b]Every default and template button has its own switch[/b]. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
-[*][b]Clear[/b]: forget any saved default, including the separate slave defaults.
-[*][b]Templates[/b]: see and delete every saved template.
-[/list]
-
 [h2]Made for UI Rethemed[/h2]
 Built to sit naturally in Lazy Friday Studio's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645]UI Rethemed collection[/url], and just as at home without it.
 [list]
@@ -66,6 +59,13 @@ Built to sit naturally in Lazy Friday Studio's [url=https://steamcommunity.com/s
 [*][b]Operations[/b] (UI Rethemed - Inspector Tabs): the templates button sits beside Add operation.
 [*][b]Mod settings[/b]: the settings page uses UI Rethemed's cards, colors and theme.
 [*]Without UI Rethemed, every button appears in the vanilla windows instead.
+[/list]
+
+[h2]Settings[/h2]
+[list]
+[*][b]Every default and template button has its own switch[/b]. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
+[*][b]Clear[/b]: forget any saved default, including the separate slave defaults.
+[*][b]Templates[/b]: see and delete every saved template.
 [/list]
 
 [h2]Compatibility[/h2]
