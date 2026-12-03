@@ -4,6 +4,8 @@ Every new colony starts the same way: pick the storyteller, set up the world, fi
 
 It stays out of your way. There are no new tabs or windows to learn: just a small Set as default or templates button in the place you'd already be looking, and one click to save or load. Turn off anything you don't use.
 
+It looks great with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645]UI Rethemed collection[/url], and works just as well without it.
+
 [h2]New game defaults[/h2]
 [list]
 [*]A Set as default button on the storyteller page saves your storyteller, difficulty (custom settings included) and reload-anytime or commitment mode.
@@ -50,17 +52,6 @@ It stays out of your way. There are no new tabs or windows to learn: just a smal
 [*]Templates are kept between games, like bill templates.
 [/list]
 
-[h2]Made for UI Rethemed[/h2]
-Built to sit naturally in Lazy Friday Studio's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645]UI Rethemed collection[/url], and just as at home without it.
-[list]
-[*][b]Work, Schedule and Assign[/b]: the default button sits on the title bar beside the settings button, in the same style.
-[*][b]Policy windows[/b] (UI Rethemed - Assign): the templates button sits on the window's title bar.
-[*][b]Manage areas[/b] (UI Rethemed - Core): Set as default sits in the footer beside Close.
-[*][b]Operations[/b] (UI Rethemed - Inspector Tabs): the templates button sits beside Add operation.
-[*][b]Mod settings[/b]: the settings page uses UI Rethemed's cards, colors and theme.
-[*]Without UI Rethemed, every button appears in the vanilla windows instead.
-[/list]
-
 [h2]Settings[/h2]
 [list]
 [*][b]Every default and template button has its own switch[/b]. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
@@ -69,7 +60,7 @@ Built to sit naturally in Lazy Friday Studio's [url=https://steamcommunity.com/s
 [/list]
 
 [h2]Compatibility[/h2]
-Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645]UI Rethemed[/url] mods (see above) and with Better Workbench Management.
+Works with the UI Rethemed mods and with Better Workbench Management.
 Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 

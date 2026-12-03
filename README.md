@@ -8,4 +8,4 @@ A discreet, easy way to save your bills, policies, stockpiles and preferred sett
 - **Colony defaults**: named allowed areas for new maps, new bill store mode, radius and skill range, cooler and heater temperatures, and the growing zone plant.
 - **Policy, storage and surgery templates**: save apparel, food, drug and reading policies, stockpile and shelf settings, and queued operations to load in any game.
 
-Every default and template button can be turned on or off on its own. Made for the [UI Rethemed collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645), and works without it. Not compatible with Vanilla UI+, which has the same defaults built in.
+Every default and template button can be turned on or off on its own. Looks great with the [UI Rethemed collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645), and works just as well without it. Not compatible with Vanilla UI+, which has the same defaults built in.
