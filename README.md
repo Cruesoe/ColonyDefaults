@@ -1,6 +1,6 @@
 # Colony Defaults
 
-Save your favorite new-game settings, colonist settings, bills, policies, storage and operations once, and have them ready in every colony you start.
+A discreet, easy way to save your bills, policies, stockpiles and preferred settings once, and have them ready in every colony you start.
 
 - **New game defaults**: Set as default buttons on the storyteller, world generation, quest reward and medical care pages, and starting play settings.
 - **Colonist defaults**: a default button beside each pawn's copy and paste buttons on the Schedule, Work and Assign tabs. Every pawn who joins afterwards starts with the defaults, and slaves can have their own. New colonists can get self-tend from a chosen Medicine skill.
@@ -8,4 +8,4 @@ Save your favorite new-game settings, colonist settings, bills, policies, storag
 - **Colony defaults**: named allowed areas for new maps, new bill store mode, radius and skill range, cooler and heater temperatures, and the growing zone plant.
 - **Policy, storage and surgery templates**: save apparel, food, drug and reading policies, stockpile and shelf settings, and queued operations to load in any game.
 
-Every default and template button can be turned on or off on its own. Works with the UI Rethemed mods. Not compatible with Vanilla UI+, which has the same defaults built in.
+Every default and template button can be turned on or off on its own. Made for the [UI Rethemed collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645), and works without it. Not compatible with Vanilla UI+, which has the same defaults built in.

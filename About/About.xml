@@ -31,7 +31,7 @@
     <li>erdelf.ExportAgency</li>
     <li>savestoragesettings.kv.rw</li>
   </incompatibleWith>
-  <description>Set things up once and have them ready in every colony you start.
+  <description>A discreet, easy way to save your bills, policies, stockpiles and preferred settings once, and have them ready in every colony you start. No new tabs or windows: just a small button where you'd already be looking, and one click to save or load.
 
 Defaults
 - Storyteller and world: a Set as default button on the storyteller and world generation pages saves your storyteller, difficulty (custom settings included), reload-anytime or commitment mode, planet settings, factions, map size and starting season. They're filled in the next time you start a game. The seed stays random, and factions added by mods later are offered when the world page opens.
@@ -48,7 +48,7 @@ Save apparel, food, drug and reading policies, stockpile and shelf settings, and
 
 Every default and template button can be turned on or off on its own in the mod settings.
 
-Works with the UI Rethemed mods: on UI Rethemed - Work, Schedule and Assign the default button sits beside the settings button on the title bar, the template and Set as default buttons appear in UI Rethemed's policy, area and operations windows, and the settings page uses the UI Rethemed look.
+Made for the UI Rethemed collection: the buttons sit on UI Rethemed - Work's, Schedule's and Assign's title bars, in Assign's policy windows, Core's manage areas window and Inspector Tabs' operations list, and the settings page uses the UI Rethemed look. Without it, every button appears in the vanilla windows instead.
 
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 

@@ -1,6 +1,19 @@
-[b]Save your favorite new-game settings, colonist settings, bills, policies, storage and operations once, and have them ready in every colony you start.[/b]
+[b]A discreet, easy way to save your bills, policies, stockpiles and preferred settings once, and have them ready in every colony you start.[/b]
 
 Every new colony starts the same way: pick the storyteller, set up the world, fix everyone's schedule and work, rebuild the same policies and stockpiles, then the same bills on every bench. This mod remembers all of it for you.
+
+It stays out of your way. There are no new tabs or windows to learn: just a small Set as default or templates button in the place you'd already be looking, and one click to save or load. Turn off anything you don't use.
+
+[h2]Made for UI Rethemed[/h2]
+Built to sit naturally in Lazy Friday Studio's [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645]UI Rethemed collection[/url], and just as at home without it.
+[list]
+[*][b]Work, Schedule and Assign[/b]: the default button sits on the title bar beside the settings button, in the same style.
+[*][b]Policy windows[/b] (UI Rethemed - Assign): the templates button sits on the window's title bar.
+[*][b]Manage areas[/b] (UI Rethemed - Core): Set as default sits in the footer beside Close.
+[*][b]Operations[/b] (UI Rethemed - Inspector Tabs): the templates button sits beside Add operation.
+[*][b]Mod settings[/b]: the settings page uses UI Rethemed's cards, colors and theme.
+[*]Without UI Rethemed, every button appears in the vanilla windows instead.
+[/list]
 
 [h2]New game defaults[/h2]
 [list]
@@ -53,11 +66,10 @@ Every new colony starts the same way: pick the storyteller, set up the world, fi
 [*][b]Every default and template button has its own switch[/b]. Turn off any you don't want, such as the storyteller default; its saved values are kept for when you turn it back on.
 [*][b]Clear[/b]: forget any saved default, including the separate slave defaults.
 [*][b]Templates[/b]: see and delete every saved template.
-[*]The settings page takes on the UI Rethemed look when UI Rethemed - Core is active.
 [/list]
 
 [h2]Compatibility[/h2]
-Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3832843406]UI Rethemed[/url] mods: on UI Rethemed - Work, Schedule and Assign the default button sits beside the settings button on the title bar, the template and Set as default buttons appear in UI Rethemed's policy, area and operations windows, and the settings page uses the UI Rethemed look. Works with Better Workbench Management.
+Works with the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3826899645]UI Rethemed[/url] mods (see above) and with Better Workbench Management.
 Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
