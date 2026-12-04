@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ColonyDefaults;
+using ColonyDefaults.Colonists;
+using ColonyDefaults.Templates;
 using HarmonyLib;
 using RimWorld;
 using UIRethemed.Core;
@@ -12,7 +14,7 @@ using Verse.Sound;
 
 namespace ColonyDefaultsUIRethemed;
 
-// Adds the defaults button beside the settings gear on UI Rethemed - Work's and Schedule's title bars, which replace the vanilla tables and their default column.
+// Adds the defaults button beside the settings gear on UI Rethemed - Work's, Schedule's and Assign's title bars, which replace the vanilla tables and their default column, and the templates button on UI Rethemed - Assign's policy windows.
 [StaticConstructorOnStartup]
 public static class TitleBarDefaults
 {
@@ -20,9 +22,11 @@ public static class TitleBarDefaults
     private const float Gap = 4f;
 
     private static readonly Texture2D Icon = CoreWidgets.Icon("user-plus");
+    private static readonly Texture2D TemplatesIcon = CoreWidgets.Icon("clipboard-text");
 
-    // The default whose window is drawing its title bar; set only for that call.
+    // The default or policy window drawing its title bar; set only for that call.
     private static PawnDefault? drawing;
+    private static Window? policyWindow;
     private static bool failed;
 
     static TitleBarDefaults()
@@ -49,13 +53,14 @@ public static class TitleBarDefaults
 
         Hook(harmony, "UIRethemed.Work.WorkTab", nameof(EnterWork));
         Hook(harmony, "UIRethemed.Schedule.ScheduleTab", nameof(EnterSchedule));
+        Hook(harmony, "UIRethemed.Assign.AssignTab", nameof(EnterAssign));
+        Hook(harmony, "UIRethemed.Assign.PolicyWindow", nameof(EnterPolicy), "Frame");
     }
 
-    // Each window's own TitleBar method; skipped when that UI Rethemed mod isn't active.
-    private static void Hook(Harmony harmony, string typeName, string prefix)
+    private static void Hook(Harmony harmony, string typeName, string prefix, string methodName = "TitleBar")
     {
         Type? type = AccessTools.TypeByName(typeName);
-        MethodInfo? method = type != null ? AccessTools.Method(type, "TitleBar") : null;
+        MethodInfo? method = type != null ? AccessTools.Method(type, methodName) : null;
         if (method != null)
         {
             harmony.Patch(method, prefix: new HarmonyMethod(typeof(TitleBarDefaults), prefix), finalizer: new HarmonyMethod(typeof(TitleBarDefaults), nameof(Leave)));
@@ -72,17 +77,30 @@ public static class TitleBarDefaults
         drawing = PawnDefault.Schedule;
     }
 
+    private static void EnterAssign()
+    {
+        drawing = PawnDefault.Assignments;
+    }
+
+    private static void EnterPolicy(Window window)
+    {
+        policyWindow = window;
+    }
+
     private static Exception? Leave(Exception? __exception)
     {
         drawing = null;
+        policyWindow = null;
         return __exception;
     }
 
     private static void TitleBarPostfix(ref Rect __result)
     {
         PawnDefault? kind = drawing;
+        Window? window = policyWindow;
         drawing = null;
-        if (kind == null || failed || !kind.Enabled || __result.width < ButtonSize + Gap)
+        policyWindow = null;
+        if (failed || __result.width < ButtonSize + Gap || (kind == null || !kind.Enabled) && (window == null || !PolicyTemplates.Enabled))
         {
             return;
         }
@@ -90,7 +108,15 @@ public static class TitleBarDefaults
         try
         {
             Rect button = new Rect(__result.xMax - ButtonSize, Mathf.Round(__result.center.y - ButtonSize / 2f), ButtonSize, ButtonSize);
-            Draw(button, kind);
+            if (kind != null)
+            {
+                Draw(button, kind);
+            }
+            else
+            {
+                DrawPolicy(button, window!);
+            }
+
             __result.width -= ButtonSize + Gap;
         }
         catch (Exception ex)
@@ -108,6 +134,16 @@ public static class TitleBarDefaults
             SoundDefOf.Tick_High.PlayOneShotOnCamera();
             List<Pawn> pawns = new List<Pawn>(PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists);
             Find.WindowStack.Add(new FloatMenu(DefaultsMenu.ForWindow(kind, pawns)));
+        }
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void DrawPolicy(Rect button, Window window)
+    {
+        if (CoreWidgets.HeaderButton(button, TemplatesIcon, Theme.HighlightGray, Texts.Get("ColonyDefaults_Templates"), Texts.Get("ColonyDefaults_PolicyTemplatesTip"), 14f))
+        {
+            SoundDefOf.Tick_High.PlayOneShotOnCamera();
+            Failsafe.Later(() => PolicyTemplates.OpenMenu(window));
         }
     }
 }

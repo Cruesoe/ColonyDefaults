@@ -4,11 +4,12 @@
   <ColonyDefaults_ModName>Colony Defaults</ColonyDefaults_ModName>
 
   <ColonyDefaults_NewGamesSection>New games</ColonyDefaults_NewGamesSection>
-  <ColonyDefaults_EnableNewGameDefaults>"Set as default" on the storyteller and world pages</ColonyDefaults_EnableNewGameDefaults>
-  <ColonyDefaults_EnableNewGameDefaultsTip>Adds a Set as default button to the storyteller and world generation pages when starting a new game, and fills in the saved choices the next time you start a colony. The world seed is never saved.</ColonyDefaults_EnableNewGameDefaultsTip>
-  <ColonyDefaults_StorytellerDefault>Storyteller and difficulty</ColonyDefaults_StorytellerDefault>
-  <ColonyDefaults_WorldDefault>World generation</ColonyDefaults_WorldDefault>
-  <ColonyDefaults_QuestRewardDefault>Quest reward preferences</ColonyDefaults_QuestRewardDefault>
+  <ColonyDefaults_ApplyStoryteller>Storyteller and difficulty defaults</ColonyDefaults_ApplyStoryteller>
+  <ColonyDefaults_ApplyStorytellerTip>Adds a Set as default button to the storyteller page when starting a new game, and fills in the saved storyteller, difficulty (custom settings included) and reload-anytime or commitment mode the next time you start a colony. Turn it off to keep the game's own choices; your saved default is kept.</ColonyDefaults_ApplyStorytellerTip>
+  <ColonyDefaults_ApplyWorld>World generation defaults</ColonyDefaults_ApplyWorld>
+  <ColonyDefaults_ApplyWorldTip>Adds a Set as default button to the world generation page, and fills in the saved planet settings, factions, map size and starting season the next time you start a colony. The world seed is never saved. Turn it off to keep the game's own choices; your saved default is kept.</ColonyDefaults_ApplyWorldTip>
+  <ColonyDefaults_ApplyQuestRewards>Quest reward defaults</ColonyDefaults_ApplyQuestRewards>
+  <ColonyDefaults_ApplyQuestRewardsTip>Adds a Set as default button to the quest reward preferences window, and applies the saved Accept goodwill and Accept honor choices to factions in future games. Turn it off to keep the game's own choices; your saved default is kept.</ColonyDefaults_ApplyQuestRewardsTip>
   <ColonyDefaults_SetAsDefault>Set as default</ColonyDefaults_SetAsDefault>
   <ColonyDefaults_SetStorytellerDefaultTip>Save the storyteller, difficulty (including custom difficulty settings) and reload-anytime or commitment mode as the default for new games.</ColonyDefaults_SetStorytellerDefaultTip>
   <ColonyDefaults_SetWorldDefaultTip>Save planet coverage, rainfall, temperature, population, pollution, landmarks, factions, map size and starting season as the default for new games. The seed stays random. Factions added by mods later are offered when the world page opens.</ColonyDefaults_SetWorldDefaultTip>
@@ -16,6 +17,18 @@
   <ColonyDefaults_NewGameDefaultsSaved>Saved as the default for new games.</ColonyDefaults_NewGameDefaultsSaved>
   <ColonyDefaults_SetQuestRewardDefaultsTip>Save the current Accept goodwill and Accept honor choices by faction type and apply them when factions are created in future games.</ColonyDefaults_SetQuestRewardDefaultsTip>
   <ColonyDefaults_QuestRewardDefaultsSaved>Saved quest reward preferences as the default for future games.</ColonyDefaults_QuestRewardDefaultsSaved>
+  <ColonyDefaults_ApplyMedical>Medical care defaults</ColonyDefaults_ApplyMedical>
+  <ColonyDefaults_ApplyMedicalTip>Adds a Set as default button to the default medical care window, and applies the saved care levels (colonists, prisoners, slaves, animals, guests and so on) to new games. Turn it off to keep the game's own levels; your saved default is kept.</ColonyDefaults_ApplyMedicalTip>
+  <ColonyDefaults_SetMedicalDefaultsTip>Save these medical care levels as the default for new games.</ColonyDefaults_SetMedicalDefaultsTip>
+  <ColonyDefaults_MedicalDefaultsSaved>Saved these medical care levels as the default for new games.</ColonyDefaults_MedicalDefaultsSaved>
+  <ColonyDefaults_ApplyPlaySettings>Play settings for new games</ColonyDefaults_ApplyPlaySettings>
+  <ColonyDefaults_ApplyPlaySettingsTip>New games start with these play settings, from the buttons at the bottom right of the map. Turn it off to keep the game's own starting settings.</ColonyDefaults_ApplyPlaySettingsTip>
+  <ColonyDefaults_AutoHomeArea>Auto home area</ColonyDefaults_AutoHomeArea>
+  <ColonyDefaults_AutoHomeAreaTip>Expand the home area automatically around new buildings.</ColonyDefaults_AutoHomeAreaTip>
+  <ColonyDefaults_AutoRebuild>Auto rebuild</ColonyDefaults_AutoRebuild>
+  <ColonyDefaults_AutoRebuildTip>Rebuild destroyed buildings automatically.</ColonyDefaults_AutoRebuildTip>
+  <ColonyDefaults_ManualPriorities>Manual work priorities</ColonyDefaults_ManualPriorities>
+  <ColonyDefaults_ManualPrioritiesTip>Start the Work tab with numbered priorities instead of checkboxes.</ColonyDefaults_ManualPrioritiesTip>
 
   <ColonyDefaults_NewFactionsTitle>New factions</ColonyDefaults_NewFactionsTitle>
   <ColonyDefaults_NewFactionsIntro>These factions have been added to the game since you saved your default world settings. Ticked factions are added to this world and to your default. Factions left unticked won't be offered again.</ColonyDefaults_NewFactionsIntro>
@@ -28,12 +41,20 @@
   <ColonyDefaults_NewFactionsAdded>New factions added to this world and your default.</ColonyDefaults_NewFactionsAdded>
 
   <ColonyDefaults_NewColonistsSection>New colonists</ColonyDefaults_NewColonistsSection>
+  <ColonyDefaults_SavedDefault>Saved default</ColonyDefaults_SavedDefault>
   <ColonyDefaults_ColonistDefault>Colonist default</ColonyDefaults_ColonistDefault>
   <ColonyDefaults_SlaveDefault>Slave default</ColonyDefaults_SlaveDefault>
   <ColonyDefaults_SlaveDefaultNeedsIdeology>Slaves need the Ideology DLC.</ColonyDefaults_SlaveDefaultNeedsIdeology>
   <ColonyDefaults_Saved>saved</ColonyDefaults_Saved>
   <ColonyDefaults_NotSaved>none</ColonyDefaults_NotSaved>
   <ColonyDefaults_Clear>Clear</ColonyDefaults_Clear>
+  <ColonyDefaults_ClearSaved>Clear saved default</ColonyDefaults_ClearSaved>
+  <ColonyDefaults_ClearColonistDefault>Clear colonist default</ColonyDefaults_ClearColonistDefault>
+  <ColonyDefaults_ClearSlaveDefault>Clear slave default</ColonyDefaults_ClearSlaveDefault>
+  <ColonyDefaults_ClearTip>Forget the saved default. Pawns and games already set up keep what they have.</ColonyDefaults_ClearTip>
+  <ColonyDefaults_NothingSaved>Nothing saved yet.</ColonyDefaults_NothingSaved>
+  <ColonyDefaults_OnSummary>{0} of {1} on</ColonyDefaults_OnSummary>
+  <ColonyDefaults_SavedSummary>{0} saved</ColonyDefaults_SavedSummary>
   <ColonyDefaults_Delete>Delete</ColonyDefaults_Delete>
 
   <ColonyDefaults_ApplySchedule>Default schedule for new colonists</ColonyDefaults_ApplySchedule>
@@ -41,7 +62,32 @@
   <ColonyDefaults_ApplyWorkPriorities>Default work priorities for new colonists</ColonyDefaults_ApplyWorkPriorities>
   <ColonyDefaults_ApplyWorkPrioritiesTip>Adds a default button beside each pawn's copy and paste buttons on the Work tab (or beside the settings button on UI Rethemed - Work's title bar). Use it to make a pawn's work priorities the default, or to load the default onto pawns; every colonist or slave who joins your colony afterwards starts with them. Jobs a pawn can't do are left as they are. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyWorkPrioritiesTip>
   <ColonyDefaults_ApplyAssignments>Default assignments for new colonists</ColonyDefaults_ApplyAssignments>
-  <ColonyDefaults_ApplyAssignmentsTip>Adds a default button on the left of the Assign tab. Use it to make everything on a pawn's row the default, or to load the default onto pawns: hostility response, medical care, apparel, food, drug and reading policies, and what they carry. Every colonist or slave who joins your colony afterwards starts with it. Policies are matched by name, so a colony without a policy of that name keeps the game's default for it. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyAssignmentsTip>
+  <ColonyDefaults_ApplyAssignmentsTip>Adds a default button on the left of the Assign tab (or beside the settings button on UI Rethemed - Assign's title bar). Use it to make everything on a pawn's row the default, or to load the default onto pawns: hostility response, medical care, apparel, food, drug and reading policies, and what they carry. Every colonist or slave who joins your colony afterwards starts with it. Policies are matched by name, so a colony without a policy of that name keeps the game's default for it. Slaves can have a separate default; slaves without one get the colonist default. Defaults are shared across all your colonies.</ColonyDefaults_ApplyAssignmentsTip>
+
+  <ColonyDefaults_ApplySelfTend>Self-tend for new colonists</ColonyDefaults_ApplySelfTend>
+  <ColonyDefaults_ApplySelfTendTip>Turns on self-tend for colonists and slaves who join with at least this Medicine skill. Pawns who can't doctor are left as they are.</ColonyDefaults_ApplySelfTendTip>
+  <ColonyDefaults_SelfTendSkill>Medicine skill needed</ColonyDefaults_SelfTendSkill>
+  <ColonyDefaults_SelfTendSkillTip>The lowest Medicine skill at which a joining pawn gets self-tend.</ColonyDefaults_SelfTendSkillTip>
+
+  <ColonyDefaults_ColonySection>Colony</ColonyDefaults_ColonySection>
+  <ColonyDefaults_ApplyAreas>Allowed area defaults</ColonyDefaults_ApplyAreas>
+  <ColonyDefaults_ApplyAreasTip>Adds a Set as default button to the manage areas window, which saves your allowed areas' names and colors. Every new home map starts with those areas, empty and ready to draw, in place of the game's single area. Turn it off to keep the game's own area; your saved default is kept.</ColonyDefaults_ApplyAreasTip>
+  <ColonyDefaults_SetAreaDefaultsTip>Save the names and colors of these allowed areas. New home maps start with the same areas, empty and ready to draw.</ColonyDefaults_SetAreaDefaultsTip>
+  <ColonyDefaults_AreaDefaultsSaved>Saved {0} allowed areas as the default for new maps.</ColonyDefaults_AreaDefaultsSaved>
+  <ColonyDefaults_ApplyBills>New bill defaults</ColonyDefaults_ApplyBills>
+  <ColonyDefaults_ApplyBillsTip>Adds a Set as default button to the bill details window, which saves where the bill stores its products (best stockpile or drop on floor), its ingredient radius and its allowed skill range. Every new production bill starts with them. Turn it off to keep the game's own settings; your saved default is kept.</ColonyDefaults_ApplyBillsTip>
+  <ColonyDefaults_SetBillDefaultsTip>Save this bill's store mode, ingredient radius and allowed skill range as the default for new bills. A specific stockpile is saved as best stockpile.</ColonyDefaults_SetBillDefaultsTip>
+  <ColonyDefaults_BillDefaultsSaved>Saved as the default for new bills.</ColonyDefaults_BillDefaultsSaved>
+  <ColonyDefaults_ApplyTemperatures>Cooler and heater temperatures</ColonyDefaults_ApplyTemperatures>
+  <ColonyDefaults_ApplyTemperaturesTip>Newly built coolers and heaters start at these target temperatures. Reinstalled ones keep their own.</ColonyDefaults_ApplyTemperaturesTip>
+  <ColonyDefaults_CoolerTemperature>Coolers</ColonyDefaults_CoolerTemperature>
+  <ColonyDefaults_HeaterTemperature>Heaters</ColonyDefaults_HeaterTemperature>
+  <ColonyDefaults_TemperatureTip>The target temperature a newly built one starts at.</ColonyDefaults_TemperatureTip>
+  <ColonyDefaults_ApplyPlant>Growing zone plant</ColonyDefaults_ApplyPlant>
+  <ColonyDefaults_ApplyPlantTip>New growing zones start with this plant when it's researched and can grow there; otherwise the game picks as usual.</ColonyDefaults_ApplyPlantTip>
+  <ColonyDefaults_DefaultPlant>Plant</ColonyDefaults_DefaultPlant>
+  <ColonyDefaults_DefaultPlantTip>The plant new growing zones start with.</ColonyDefaults_DefaultPlantTip>
+  <ColonyDefaults_GameChoice>Game's choice</ColonyDefaults_GameChoice>
 
   <ColonyDefaults_ScheduleTip>The default schedule for pawns that join the colony. Click to set this pawn's schedule as the default, load the default onto this pawn, or clear it.</ColonyDefaults_ScheduleTip>
   <ColonyDefaults_ScheduleSet>{0}'s schedule is now the default for {1}.</ColonyDefaults_ScheduleSet>
@@ -80,10 +126,11 @@
   <ColonyDefaults_ForColonists>new colonists</ColonyDefaults_ForColonists>
   <ColonyDefaults_ForSlaves>new slaves</ColonyDefaults_ForSlaves>
 
-  <ColonyDefaults_BillTemplatesSection>Bill templates</ColonyDefaults_BillTemplatesSection>
+  <ColonyDefaults_TemplatesSection>Templates</ColonyDefaults_TemplatesSection>
+  <ColonyDefaults_Templates>Templates</ColonyDefaults_Templates>
   <ColonyDefaults_EnableBillTemplates>Bill templates button on the bills tab</ColonyDefaults_EnableBillTemplates>
   <ColonyDefaults_EnableBillTemplatesTip>Adds a small button beside the paste button on every workbench's bills tab. Use it to save the bench's bills as a named template, and to load a template onto any bench, in this game or a later one.</ColonyDefaults_EnableBillTemplatesTip>
-  <ColonyDefaults_TemplatesNone>No bill templates saved yet. Use the templates button on a workbench's bills tab.</ColonyDefaults_TemplatesNone>
+  <ColonyDefaults_TemplatesNone>No templates saved yet.</ColonyDefaults_TemplatesNone>
   <ColonyDefaults_TemplateRow>{0} ({1} bills)</ColonyDefaults_TemplateRow>
   <ColonyDefaults_BillTemplates>Bill templates</ColonyDefaults_BillTemplates>
   <ColonyDefaults_BillTemplatesTip>Bill templates: save this bench's bills to use again, or load a saved set of bills. Templates are kept between games.</ColonyDefaults_BillTemplatesTip>
@@ -94,11 +141,46 @@
   <ColonyDefaults_TemplateFull>bill limit reached</ColonyDefaults_TemplateFull>
   <ColonyDefaults_TemplateNoneHere>none can be made here</ColonyDefaults_TemplateNoneHere>
   <ColonyDefaults_TemplateDelete>Delete a template...</ColonyDefaults_TemplateDelete>
-  <ColonyDefaults_TemplateDeleteConfirm>Delete the bill template "{0}"? This can't be undone.</ColonyDefaults_TemplateDeleteConfirm>
   <ColonyDefaults_TemplateName>Template name</ColonyDefaults_TemplateName>
-  <ColonyDefaults_TemplateReplace>A bill template called "{0}" already exists. Replace it with this bench's bills?</ColonyDefaults_TemplateReplace>
   <ColonyDefaults_TemplateSaved>Saved {1} bills as the template "{0}".</ColonyDefaults_TemplateSaved>
   <ColonyDefaults_TemplateLoaded>Added {0} bills from "{1}".</ColonyDefaults_TemplateLoaded>
   <ColonyDefaults_TemplateSkipped>Skipped: {0}.</ColonyDefaults_TemplateSkipped>
+  <ColonyDefaults_TemplateDeleteConfirmAny>Delete the template "{0}"? This can't be undone.</ColonyDefaults_TemplateDeleteConfirmAny>
+  <ColonyDefaults_TemplateReplaceAny>A template called "{0}" already exists. Replace it?</ColonyDefaults_TemplateReplaceAny>
+
+  <ColonyDefaults_EnablePolicyTemplates>Policy templates button in the policy windows</ColonyDefaults_EnablePolicyTemplates>
+  <ColonyDefaults_EnablePolicyTemplatesTip>Adds a Templates button under the policy list in the apparel, food, drug and reading policy windows. Use it to save a policy as a named template, and to load a template as a new policy, in this game or a later one.</ColonyDefaults_EnablePolicyTemplatesTip>
+  <ColonyDefaults_PolicyTemplatesTip>Policy templates: save the selected policy to use again, or load a saved policy as a new one. Templates are kept between games.</ColonyDefaults_PolicyTemplatesTip>
+  <ColonyDefaults_PolicyTemplateSave>Save {0} as a template...</ColonyDefaults_PolicyTemplateSave>
+  <ColonyDefaults_NoPolicySelected>no policy selected</ColonyDefaults_NoPolicySelected>
+  <ColonyDefaults_PolicyTemplateLoad>Load {0} as a new policy</ColonyDefaults_PolicyTemplateLoad>
+  <ColonyDefaults_PolicyTemplateSaved>Saved {0} as the template "{1}".</ColonyDefaults_PolicyTemplateSaved>
+  <ColonyDefaults_PolicyTemplateLoaded>Added the policy "{0}".</ColonyDefaults_PolicyTemplateLoaded>
+  <ColonyDefaults_PolicyTemplateRow_ApparelPolicy>{0} (apparel policy)</ColonyDefaults_PolicyTemplateRow_ApparelPolicy>
+  <ColonyDefaults_PolicyTemplateRow_FoodPolicy>{0} (food policy)</ColonyDefaults_PolicyTemplateRow_FoodPolicy>
+  <ColonyDefaults_PolicyTemplateRow_DrugPolicy>{0} (drug policy)</ColonyDefaults_PolicyTemplateRow_DrugPolicy>
+  <ColonyDefaults_PolicyTemplateRow_ReadingPolicy>{0} (reading policy)</ColonyDefaults_PolicyTemplateRow_ReadingPolicy>
+
+  <ColonyDefaults_EnableStorageTemplates>Storage templates button on stockpiles and shelves</ColonyDefaults_EnableStorageTemplates>
+  <ColonyDefaults_EnableStorageTemplatesTip>Adds a Storage templates button beside the copy and paste settings buttons of every stockpile and storage building. Use it to save the allowed items and priority as a named template, and to load a template onto every selected stockpile or building, in this game or a later one.</ColonyDefaults_EnableStorageTemplatesTip>
+  <ColonyDefaults_StorageTemplates>Storage templates</ColonyDefaults_StorageTemplates>
+  <ColonyDefaults_StorageTemplatesTip>Save these storage settings (allowed items and priority) as a template, or load a saved template onto every selected stockpile or storage building. Templates are kept between games.</ColonyDefaults_StorageTemplatesTip>
+  <ColonyDefaults_StorageTemplateSave>Save these settings as a template...</ColonyDefaults_StorageTemplateSave>
+  <ColonyDefaults_StorageTemplateLoad>Load {0}</ColonyDefaults_StorageTemplateLoad>
+  <ColonyDefaults_StorageTemplateSaved>Saved the storage template "{0}".</ColonyDefaults_StorageTemplateSaved>
+  <ColonyDefaults_StorageTemplateLoaded>Loaded the storage template "{0}".</ColonyDefaults_StorageTemplateLoaded>
+  <ColonyDefaults_StorageTemplateRow>{0} (storage, {1} items)</ColonyDefaults_StorageTemplateRow>
+
+  <ColonyDefaults_EnableSurgeryTemplates>Surgery templates button on the operations tab</ColonyDefaults_EnableSurgeryTemplates>
+  <ColonyDefaults_EnableSurgeryTemplatesTip>Adds a small button beside Add bill on a pawn's operations tab. Use it to save the pawn's queued operations as a named template, and to load a template onto any pawn, in this game or a later one.</ColonyDefaults_EnableSurgeryTemplatesTip>
+  <ColonyDefaults_SurgeryTemplates>Surgery templates</ColonyDefaults_SurgeryTemplates>
+  <ColonyDefaults_SurgeryTemplatesTip>Surgery templates: save this pawn's queued operations to use again, or load a saved set onto this pawn. Body parts are matched by name. Templates are kept between games.</ColonyDefaults_SurgeryTemplatesTip>
+  <ColonyDefaults_SurgeryTemplateSave>Save these operations as a template...</ColonyDefaults_SurgeryTemplateSave>
+  <ColonyDefaults_NoOperations>no operations</ColonyDefaults_NoOperations>
+  <ColonyDefaults_SurgeryTemplateLoad>Load {0} ({1} of {2} operations)</ColonyDefaults_SurgeryTemplateLoad>
+  <ColonyDefaults_SurgeryNoneHere>none possible on this pawn</ColonyDefaults_SurgeryNoneHere>
+  <ColonyDefaults_SurgeryTemplateSaved>Saved {0} operations as the template "{1}".</ColonyDefaults_SurgeryTemplateSaved>
+  <ColonyDefaults_SurgeryTemplateLoaded>Added {0} operations from "{1}".</ColonyDefaults_SurgeryTemplateLoaded>
+  <ColonyDefaults_SurgeryTemplateRow>{0} ({1} operations)</ColonyDefaults_SurgeryTemplateRow>
 
 </LanguageData>

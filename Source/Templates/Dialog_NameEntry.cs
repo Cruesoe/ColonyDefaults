@@ -1,17 +1,22 @@
 using System;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 public class Dialog_NameEntry : Window
 {
     private const int MaxNameLength = 40;
     private const string ControlName = "ColonyDefaults_NameEntry";
 
+    // The characters the game's policy rename box accepts, since policy templates load under their template name.
+    private static readonly Regex ValidName = new Regex(@"^[\p{L}0-9 '\-]*$");
+
     private readonly string prompt;
     private readonly string cancelLabel;
     private readonly string acceptLabel;
+    private readonly string invalidTip;
     private readonly Action<string> accept;
     private string name;
     private bool focused;
@@ -23,6 +28,7 @@ public class Dialog_NameEntry : Window
         this.accept = accept;
         cancelLabel = "Cancel".Translate();
         acceptLabel = "OK".Translate();
+        invalidTip = "InvalidName".Translate();
         forcePause = false;
         closeOnClickedOutside = true;
         absorbInputAroundWindow = true;
@@ -31,7 +37,7 @@ public class Dialog_NameEntry : Window
 
     public override Vector2 InitialSize => new Vector2(360f, 150f);
 
-    private bool Valid => !name.Trim().NullOrEmpty();
+    private bool Valid => !name.Trim().NullOrEmpty() && ValidName.IsMatch(name);
 
     public override void DoWindowContents(Rect inRect)
     {
@@ -56,7 +62,13 @@ public class Dialog_NameEntry : Window
             Close();
         }
 
-        if (Widgets.ButtonText(buttons.RightHalf().ContractedBy(4f, 0f), acceptLabel, active: Valid))
+        Rect accept = buttons.RightHalf().ContractedBy(4f, 0f);
+        if (!Valid && !name.Trim().NullOrEmpty())
+        {
+            TooltipHandler.TipRegion(accept, invalidTip);
+        }
+
+        if (Widgets.ButtonText(accept, acceptLabel, active: Valid))
         {
             OnAcceptKeyPressed();
         }

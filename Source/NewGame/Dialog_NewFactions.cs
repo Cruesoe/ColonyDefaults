@@ -5,12 +5,12 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.NewGame;
 
 // Ticked factions are added to this world and the default; all listed are remembered.
 public class Dialog_NewFactions : Window
 {
-    // WorldFactionsUIUtility's limit on factions shown in the world's faction list (verified on 1.7).
+    // WorldFactionsUIUtility's limit on factions shown in the world's faction list.
     private const int MaxVisibleFactions = 12;
     private const float RowHeight = 30f;
     private const float IconSize = 24f;
@@ -62,7 +62,6 @@ public class Dialog_NewFactions : Window
             });
         }
 
-        // Untick from the bottom until the starting choice fits the limit.
         for (int i = entries.Count - 1; i >= 0 && VisibleCount(null) > MaxVisibleFactions; i--)
         {
             entries[i].ticked = false;
@@ -82,7 +81,7 @@ public class Dialog_NewFactions : Window
     {
         Text.Font = GameFont.Medium;
         Rect title = new Rect(inRect.x, inRect.y, inRect.width, 36f);
-        Widgets.Label(title, Texts.NewFactionsTitle);
+        Widgets.Label(title, Texts.Get("ColonyDefaults_NewFactionsTitle"));
         Text.Font = GameFont.Small;
 
         if (introHeight < 0f || introWidth != inRect.width)
@@ -105,7 +104,7 @@ public class Dialog_NewFactions : Window
         Widgets.EndScrollView();
 
         Rect buttons = new Rect(inRect.x, inRect.yMax - ButtonHeight, inRect.width, ButtonHeight);
-        if (Widgets.ButtonText(buttons.LeftHalf().ContractedBy(4f, 0f), Texts.NewFactionsLater))
+        if (Widgets.ButtonText(buttons.LeftHalf().ContractedBy(4f, 0f), Texts.Get("ColonyDefaults_NewFactionsLater")))
         {
             Close();
         }
@@ -152,7 +151,6 @@ public class Dialog_NewFactions : Window
         }
     }
 
-    // Recomputed only when a tick changes.
     private void Refresh()
     {
         foreach (Entry entry in entries)
@@ -164,7 +162,6 @@ public class Dialog_NewFactions : Window
         acceptLabel = count > 0 ? "ColonyDefaults_NewFactionsAdd".Translate(count) : "ColonyDefaults_NewFactionsSkip".Translate();
     }
 
-    // Visible factions this world would have with the ticked entries, plus extra if given.
     private int VisibleCount(Entry? extra)
     {
         List<FactionDef> result = new List<FactionDef>(factions);

@@ -3,7 +3,7 @@ using System.Linq;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.NewGame;
 
 // Offers factions mods added since the world default was saved, when the world page first opens with it.
 public static class NewFactionOffer

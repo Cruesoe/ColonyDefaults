@@ -7,7 +7,7 @@ using UnityEngine;
 using Verse;
 using Verse.Sound;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.NewGame;
 
 public static class NewGameDefaults
 {
@@ -20,7 +20,9 @@ public static class NewGameDefaults
         .Where(field => !field.IsLiteral && !field.IsInitOnly && IsValueSetting(field.FieldType))
         .ToArray();
 
-    public static bool Enabled => ColonyDefaultsMod.Settings.enableNewGameDefaults;
+    public static bool StorytellerEnabled => ColonyDefaultsMod.Settings.applyStorytellerDefaults;
+
+    public static bool WorldEnabled => ColonyDefaultsMod.Settings.applyWorldDefaults;
 
     private static bool IsValueSetting(System.Type type)
     {

@@ -1,10 +1,11 @@
 using System.Collections.Generic;
+using ColonyDefaults.NewGame;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Applies only on the page's first open, so Back then Next keeps edits and "Reset all" still restores the game's values.
 [HarmonyPatch(typeof(Page_CreateWorldParams), nameof(Page_CreateWorldParams.PreOpen))]
@@ -27,7 +28,7 @@ public static class Patch_Page_CreateWorldParams_PreOpen
         List<FactionDef> ___initialFactions)
     {
         WorldDefaults? defaults = ColonyDefaultsMod.Settings.worldDefaults;
-        if (!__state || !NewGameDefaults.Enabled || defaults == null)
+        if (!__state || !NewGameDefaults.WorldEnabled || defaults == null)
         {
             return;
         }

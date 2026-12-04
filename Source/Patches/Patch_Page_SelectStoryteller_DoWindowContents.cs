@@ -1,23 +1,24 @@
+using ColonyDefaults.NewGame;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 [HarmonyPatch(typeof(Page_SelectStoryteller), nameof(Page_SelectStoryteller.DoWindowContents))]
 public static class Patch_Page_SelectStoryteller_DoWindowContents
 {
     public static void Postfix(Rect rect, StorytellerDef ___storyteller, DifficultyDef ___difficulty, Difficulty ___difficultyValues)
     {
-        if (!NewGameDefaults.Enabled)
+        if (!NewGameDefaults.StorytellerEnabled)
         {
             return;
         }
 
         Rect button = NewGameDefaults.ButtonRect(rect);
-        TooltipHandler.TipRegion(button, Texts.SetStorytellerDefaultTip);
-        if (!Widgets.ButtonText(button, Texts.SetAsDefault))
+        TooltipHandler.TipRegion(button, Texts.Get("ColonyDefaults_SetStorytellerDefaultTip"));
+        if (!Widgets.ButtonText(button, Texts.Get("ColonyDefaults_SetAsDefault")))
         {
             return;
         }

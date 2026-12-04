@@ -1,8 +1,9 @@
+using ColonyDefaults.NewGame;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Applies only while no difficulty is chosen, so going Back then Next keeps the player's edits.
 [HarmonyPatch(typeof(Page_SelectStoryteller), nameof(Page_SelectStoryteller.PreOpen))]
@@ -11,7 +12,7 @@ public static class Patch_Page_SelectStoryteller_PreOpen
     public static void Postfix(ref StorytellerDef ___storyteller, ref DifficultyDef ___difficulty, ref Difficulty ___difficultyValues)
     {
         StorytellerDefaults? defaults = ColonyDefaultsMod.Settings.storytellerDefaults;
-        if (!NewGameDefaults.Enabled || defaults == null || ___difficulty != null)
+        if (!NewGameDefaults.StorytellerEnabled || defaults == null || ___difficulty != null)
         {
             return;
         }

@@ -1,8 +1,9 @@
+using ColonyDefaults.Colonists;
 using HarmonyLib;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Patches;
 
 // Marks a pawn being made a slave, so the join hooks it runs (SetFaction, work settings) pick the slave defaults.
 [HarmonyPatch(typeof(Pawn_GuestTracker), nameof(Pawn_GuestTracker.SetGuestStatus))]

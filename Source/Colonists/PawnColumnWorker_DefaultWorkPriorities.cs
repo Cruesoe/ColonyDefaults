@@ -1,4 +1,4 @@
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 public class PawnColumnWorker_DefaultWorkPriorities : PawnColumnWorker_Default
 {

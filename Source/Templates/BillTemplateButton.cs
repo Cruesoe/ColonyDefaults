@@ -1,11 +1,9 @@
-using System.Collections.Generic;
-using System.Linq;
 using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Templates;
 
 // Sits left of the vanilla paste button, past Better Workbench Management's copy and link buttons when it's active.
 public static class BillTemplateButton
@@ -20,7 +18,7 @@ public static class BillTemplateButton
     private static readonly AccessTools.FieldRef<float> PasteSize = AccessTools.StaticFieldRefAccess<float>(AccessTools.Field(typeof(ITab_Bills), "PasteSize"));
     private static readonly AccessTools.FieldRef<InspectTabBase, Vector2> TabSize = AccessTools.FieldRefAccess<InspectTabBase, Vector2>("size");
 
-    // Resolved on first draw, after the mod list is final; lives for the session.
+    // Resolved on first draw, after the mod list is final.
     private static int layout = -1;
 
     private static int Layout
@@ -44,83 +42,12 @@ public static class BillTemplateButton
             : new Rect(WinSize().x - PasteX() - (size + Gap) * (Layout == 1 ? 3f : 1f), PasteY(), size, size);
         if (Mouse.IsOver(rect))
         {
-            TooltipHandler.TipRegion(rect, Texts.BillTemplatesTip);
+            TooltipHandler.TipRegion(rect, Texts.Get("ColonyDefaults_BillTemplatesTip"));
         }
 
         if (Widgets.ButtonImageFitted(rect, Icons.BillTemplates, Color.white))
         {
-            Find.WindowStack.Add(new FloatMenu(Menu(table), Texts.BillTemplates));
+            BillTemplates.OpenMenu(table);
         }
-    }
-
-    private static List<FloatMenuOption> Menu(Building_WorkTable table)
-    {
-        List<FloatMenuOption> options = new List<FloatMenuOption>();
-        string saveLabel = "ColonyDefaults_TemplateSave".Translate();
-        options.Add(table.billStack.Count == 0
-            ? new FloatMenuOption(saveLabel + " (" + "ColonyDefaults_TemplateNoBills".Translate() + ")", null)
-            : new FloatMenuOption(saveLabel, () => AskName(table)));
-
-        List<BillTemplate> templates = BillTemplates.All
-            .OrderByDescending(template => template.bench == table.def.defName)
-            .ThenBy(template => template.name)
-            .ToList();
-        if (templates.Count == 0)
-        {
-            options.Add(new FloatMenuOption("ColonyDefaults_TemplateNone".Translate(), null));
-            return options;
-        }
-
-        bool full = table.billStack.Count >= BillStack.MaxCount;
-        foreach (BillTemplate template in templates)
-        {
-            int usable = BillTemplates.UsableCount(template, table);
-            string label = "ColonyDefaults_TemplateLoad".Translate(template.name, usable, template.bills.Count);
-            if (full)
-            {
-                options.Add(new FloatMenuOption(label + " (" + "ColonyDefaults_TemplateFull".Translate() + ")", null));
-            }
-            else if (usable == 0)
-            {
-                options.Add(new FloatMenuOption(label + " (" + "ColonyDefaults_TemplateNoneHere".Translate() + ")", null));
-            }
-            else
-            {
-                options.Add(new FloatMenuOption(label, () => BillTemplates.Load(template, table)));
-            }
-        }
-
-        options.Add(new FloatMenuOption("ColonyDefaults_TemplateDelete".Translate(), () => Find.WindowStack.Add(new FloatMenu(DeleteMenu(templates)))));
-        return options;
-    }
-
-    private static void AskName(Building_WorkTable table)
-    {
-        Find.WindowStack.Add(new Dialog_NameEntry(table.def.LabelCap, "ColonyDefaults_TemplateName".Translate(), name =>
-        {
-            if (BillTemplates.Named(name) == null)
-            {
-                BillTemplates.Save(name, table);
-                return;
-            }
-
-            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("ColonyDefaults_TemplateReplace".Translate(name), () => BillTemplates.Save(name, table), destructive: true));
-        }));
-    }
-
-    private static List<FloatMenuOption> DeleteMenu(List<BillTemplate> templates)
-    {
-        List<FloatMenuOption> options = new List<FloatMenuOption>();
-        foreach (BillTemplate template in templates)
-        {
-            options.Add(new FloatMenuOption(template.name, () => ConfirmDelete(template)));
-        }
-
-        return options;
-    }
-
-    public static void ConfirmDelete(BillTemplate template)
-    {
-        Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation("ColonyDefaults_TemplateDeleteConfirm".Translate(template.name), () => BillTemplates.Delete(template), destructive: true));
     }
 }

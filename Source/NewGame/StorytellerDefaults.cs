@@ -1,9 +1,8 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.NewGame;
 
-// Storyteller page choices saved with "Set as default"; defs are stored by defName and skipped if missing.
 public class StorytellerDefaults : IExposable
 {
     public string? storyteller;

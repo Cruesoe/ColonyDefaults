@@ -22,6 +22,8 @@
     <li>LazyFridayStudio.UIRethemed.Core</li>
     <li>LazyFridayStudio.UIRethemed.Work</li>
     <li>LazyFridayStudio.UIRethemed.Schedule</li>
+    <li>LazyFridayStudio.UIRethemed.Assign</li>
+    <li>LazyFridayStudio.UIRethemed.InspectorTabs</li>
   </loadAfter>
   <incompatibleWith>
     <li>cruesoe.vanillauiplus</li>
@@ -30,19 +32,26 @@
     <li>erdelf.ExportAgency</li>
     <li>savestoragesettings.kv.rw</li>
   </incompatibleWith>
-  <description>Set things up once and have them ready in every colony you start.
+  <description>A discreet, easy way to save your bills, policies, stockpiles and preferred settings once, and have them ready in every colony you start. No new tabs or windows: just a small button where you'd already be looking, and one click to save or load.
 
 Defaults
 - Storyteller and world: a Set as default button on the storyteller and world generation pages saves your storyteller, difficulty (custom settings included), reload-anytime or commitment mode, planet settings, factions, map size and starting season. They're filled in the next time you start a game. The seed stays random, and factions added by mods later are offered when the world page opens.
 - Quest rewards: save your Accept goodwill and Accept honor choices by faction type.
-- Schedule, work priorities and assignments: a small default button beside each pawn's copy and paste buttons on the Schedule, Work and Assign tabs. Make a pawn's settings the default, load the default onto one pawn or all of them, and every colonist who joins afterwards starts with it. Slaves can have their own default.
+- Medical care and play settings: save the default care levels, and start games with auto home area, auto rebuild and manual priorities as you like them.
+- Schedule, work priorities and assignments: a small default button beside each pawn's copy and paste buttons on the Schedule, Work and Assign tabs. Make a pawn's settings the default, load the default onto one pawn or all of them, and every colonist who joins afterwards starts with it. Slaves can have their own default. New colonists can also get self-tend from a chosen Medicine skill.
+- Colony: named allowed areas on every new home map, where new bills store their products along with their radius and skill range, cooler and heater temperatures, and the plant new growing zones start with.
 
 Bill templates
 A small button beside the paste button on every workbench's bills tab saves the bench's bills as a named template. Load a template onto any bench, in this game or a later one: build up your tailoring list once and reuse it. Loaded bills are added after the bench's own. Each bill keeps its repeat mode and counts, ingredients, quality and hit point limits, ingredient radius, skill range and where it stores its products (matched by stockpile name). Bills a bench can't make are skipped and named.
 
-Works with the UI Rethemed mods: on UI Rethemed - Work and Schedule the default button sits beside the settings button on the title bar.
+Policy, storage and surgery templates
+Save apparel, food, drug and reading policies, stockpile and shelf settings, and a pawn's queued operations as named templates, and load them in this game or a later one.
+
+Every default and template button can be turned on or off on its own in the mod settings.
+
+It looks great with the UI Rethemed collection, and works just as well without it.
 
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
-Not compatible with Vanilla UI+, which has the same defaults, or with other defaults and bill-saving mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
+Not compatible with Vanilla UI+, which has the same defaults, or with other defaults and template mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
 </ModMetaData>

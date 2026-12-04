@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.Colonists;
 
 public class AssignDefaults : IExposable
 {
@@ -15,7 +15,6 @@ public class AssignDefaults : IExposable
     public string? drugPolicy;
     public string? readingPolicy;
 
-    // Every inventory stock group by defName, including groups other mods add.
     public Dictionary<string, string> stockThings = new Dictionary<string, string>();
     public Dictionary<string, int> stockCounts = new Dictionary<string, int>();
 

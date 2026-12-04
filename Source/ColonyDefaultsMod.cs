@@ -1,3 +1,4 @@
+using System;
 using HarmonyLib;
 using UnityEngine;
 using Verse;
@@ -18,8 +19,25 @@ public class ColonyDefaultsMod : Mod
 
     public override string SettingsCategory() => "ColonyDefaults_ModName".Translate();
 
+    // Set by the UI Rethemed add-on when Core is active; cleared for the session if it fails.
+    public static Action<Rect>? ThemedSettings;
+
     public override void DoSettingsWindowContents(Rect inRect)
     {
+        if (ThemedSettings != null)
+        {
+            try
+            {
+                ThemedSettings(inRect);
+                return;
+            }
+            catch (Exception ex)
+            {
+                ThemedSettings = null;
+                Log.Warning("[Colony Defaults] The UI Rethemed settings page failed; using the vanilla page for this session. " + ex);
+            }
+        }
+
         SettingsPage.Draw(inRect);
     }
 

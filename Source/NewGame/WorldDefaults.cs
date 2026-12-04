@@ -3,9 +3,8 @@ using RimWorld;
 using RimWorld.Planet;
 using Verse;
 
-namespace ColonyDefaults;
+namespace ColonyDefaults.NewGame;
 
-// World generation choices saved with "Set as default", including map size and starting season; never the seed.
 public class WorldDefaults : IExposable
 {
     public float planetCoverage = 0.3f;
