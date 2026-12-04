@@ -3,14 +3,13 @@ using Verse;
 
 namespace ColonyDefaults;
 
-// Pawns switching into the player faction (recruits, slaves, refugees); a prisoner here is being enslaved and keeps the slave medical default.
+// Pawns switching into the player faction (recruits, slaves, refugees); enslaved prisoners keep the slave medical default.
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.SetFaction))]
 public static class Patch_Pawn_SetFaction
 {
     public static void Prefix(Pawn __instance, ref NewColonistDefaults.JoinState __state)
     {
         __state.wasPlayer = NewColonistDefaults.IsPlayerPawn(__instance);
-        __state.wasPrisoner = __instance.IsPrisoner;
     }
 
     public static void Postfix(Pawn __instance, NewColonistDefaults.JoinState __state)
@@ -21,6 +20,6 @@ public static class Patch_Pawn_SetFaction
         }
 
         PawnDefault.Schedule.ApplyToJoiner(__instance);
-        PawnDefault.Assignments.ApplyToJoiner(__instance, !__state.wasPrisoner);
+        PawnDefault.Assignments.ApplyToJoiner(__instance, !NewColonistDefaults.JoinsAsSlave(__instance));
     }
 }
