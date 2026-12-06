@@ -63,3 +63,6 @@ It looks great with the [url=https://steamcommunity.com/sharedfiles/filedetails/
 Works with the UI Rethemed mods and with Better Workbench Management.
 Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
+
+[h2]Discord[/h2]
+Questions, bug reports and suggestions are welcome on [url=https://discord.gg/3Sfwq5C7np]Discord[/url].
