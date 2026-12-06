@@ -63,14 +63,3 @@ It looks great with the [url=https://steamcommunity.com/sharedfiles/filedetails/
 Works with the UI Rethemed mods and with Better Workbench Management.
 Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
-
-[h2]A note on AI[/h2]
-I have used AI in the development of my mods.
-
-I've spent 30 years of my adult life working in IT. I'm even part of an AI team. AI is here to stay, and it's a tool: used correctly, it makes development more streamlined. It doesn't replace human oversight, and it should not be used by those who don't understand its output.
-
-I understand the concerns some people have about AI, and I agree with many of them. AI should not be used for art. It should not be used to take people's jobs, or as an alternative to paying workers.
-
-I use it to streamline my development process: to analyze errors, to collect comments from Steam, Reddit and Discord, and to organize them into to-do lists. In short, it does what I can do, but quicker. Used correctly, it can greatly enhance the whole development process and life cycle.
-
-Ultimately, I make mods for myself, things I want. If you want them too, great.
