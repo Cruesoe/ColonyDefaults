@@ -61,8 +61,8 @@ It looks great with the [url=https://steamcommunity.com/sharedfiles/filedetails/
 [/list]
 
 [h2]Compatibility[/h2]
-Works with the UI Rethemed mods, Better Workbench Management and Automatic Foraging.
-Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
+Works with the UI Rethemed mods, Better Workbench Management and Automatic Foraging, and with Vanilla UI+, which leaves the defaults both mods have to Colony Defaults.
+Not compatible with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
 [h2]Discord[/h2]

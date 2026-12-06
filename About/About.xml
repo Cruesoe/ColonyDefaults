@@ -27,7 +27,6 @@
     <li>I.AutomaticForaging</li>
   </loadAfter>
   <incompatibleWith>
-    <li>cruesoe.vanillauiplus</li>
     <li>defaults.1trickPwnyta</li>
     <li>experimental.defaults.1trickPwnyta</li>
     <li>erdelf.ExportAgency</li>
@@ -54,5 +53,5 @@ It looks great with the UI Rethemed collection, and works just as well without i
 
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
-Not compatible with Vanilla UI+, which has the same defaults, or with other defaults and template mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
+Works with Vanilla UI+, which leaves the defaults both mods have to Colony Defaults. Not compatible with other defaults and template mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
 </ModMetaData>
