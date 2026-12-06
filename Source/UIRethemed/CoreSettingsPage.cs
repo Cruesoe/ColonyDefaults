@@ -233,6 +233,16 @@ public static class CoreSettingsPage
         Switch(listing, "ColonyDefaults_EnablePolicyTemplates", ref settings.enablePolicyTemplates);
         Switch(listing, "ColonyDefaults_EnableStorageTemplates", ref settings.enableStorageTemplates);
         Switch(listing, "ColonyDefaults_EnableSurgeryTemplates", ref settings.enableSurgeryTemplates);
+        if (ForageSpots.Available)
+        {
+            Switch(listing, "ColonyDefaults_EnableForageTemplates", ref settings.enableForageTemplates);
+        }
+        else
+        {
+            bool off = false;
+            SettingsCards.Tick(listing, null!, Theme.TextDim, Texts.Get("ColonyDefaults_EnableForageTemplates"), ref off, Texts.Get("ColonyDefaults_EnableForageTemplatesNeedsMod"), false);
+        }
+
         listing.Gap(6f);
 
         List<SavedTemplate> templates = TemplateLibrary.Rows;

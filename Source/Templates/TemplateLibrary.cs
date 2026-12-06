@@ -11,6 +11,7 @@ public static class TemplateLibrary
     public static readonly TemplateStore<PolicyTemplate> Policies = new TemplateStore<PolicyTemplate>(() => ColonyDefaultsMod.Settings.policyTemplates);
     public static readonly TemplateStore<StorageTemplate> Storage = new TemplateStore<StorageTemplate>(() => ColonyDefaultsMod.Settings.storageTemplates);
     public static readonly TemplateStore<SurgeryTemplate> Surgery = new TemplateStore<SurgeryTemplate>(() => ColonyDefaultsMod.Settings.surgeryTemplates);
+    public static readonly TemplateStore<ForageTemplate> Forage = new TemplateStore<ForageTemplate>(() => ColonyDefaultsMod.Settings.forageTemplates);
 
     private static readonly List<SavedTemplate> rows = new List<SavedTemplate>();
     private static readonly List<string> labels = new List<string>();
@@ -48,6 +49,7 @@ public static class TemplateLibrary
         rows.AddRange(Policies.All.OrderBy(template => template.kind).ThenBy(template => template.name));
         rows.AddRange(Storage.All.OrderBy(template => template.name));
         rows.AddRange(Surgery.All.OrderBy(template => template.name));
+        rows.AddRange(Forage.All.OrderBy(template => template.name));
         foreach (SavedTemplate template in rows)
         {
             labels.Add(template.RowKey.Translate(template.name, template.Count));
@@ -56,9 +58,9 @@ public static class TemplateLibrary
 
     public static void Delete(SavedTemplate template)
     {
-        if (!Bills.Remove(template) && !Policies.Remove(template) && !Storage.Remove(template))
+        if (!Bills.Remove(template) && !Policies.Remove(template) && !Storage.Remove(template) && !Surgery.Remove(template))
         {
-            Surgery.Remove(template);
+            Forage.Remove(template);
         }
     }
 

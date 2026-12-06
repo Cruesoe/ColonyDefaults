@@ -182,5 +182,17 @@
   <ColonyDefaults_SurgeryTemplateSaved>Saved {0} operations as the template "{1}".</ColonyDefaults_SurgeryTemplateSaved>
   <ColonyDefaults_SurgeryTemplateLoaded>Added {0} operations from "{1}".</ColonyDefaults_SurgeryTemplateLoaded>
   <ColonyDefaults_SurgeryTemplateRow>{0} ({1} operations)</ColonyDefaults_SurgeryTemplateRow>
+  <ColonyDefaults_EnableForageTemplates>Forage spot templates button</ColonyDefaults_EnableForageTemplates>
+  <ColonyDefaults_EnableForageTemplatesTip>Adds a Forage spot templates button beside the copy and paste settings buttons of every forage spot. Use it to save a spot's plants, repeat mode and counts, gather radius and where it stores what it gathers as a named template, and to load a template onto every selected forage spot, in this game or a later one.</ColonyDefaults_EnableForageTemplatesTip>
+  <ColonyDefaults_EnableForageTemplatesNeedsMod>Needs Automatic Foraging, which adds forage spots.</ColonyDefaults_EnableForageTemplatesNeedsMod>
+  <ColonyDefaults_ForageTemplates>Forage spot templates</ColonyDefaults_ForageTemplates>
+  <ColonyDefaults_ForageTemplatesTip>Save this forage spot's settings (plants, repeat mode and counts, gather radius and where it stores what it gathers) as a template, or load a saved template onto every selected forage spot. Plants that don't grow on this map are skipped, and stockpiles are matched by name. Templates are kept between games.</ColonyDefaults_ForageTemplatesTip>
+  <ColonyDefaults_ForageTemplateSave>Save these settings as a template...</ColonyDefaults_ForageTemplateSave>
+  <ColonyDefaults_ForageTemplateLoad>Load {0} ({1} of {2} plants grow here)</ColonyDefaults_ForageTemplateLoad>
+  <ColonyDefaults_ForageTemplateNoneHere>none of its plants grow here</ColonyDefaults_ForageTemplateNoneHere>
+  <ColonyDefaults_ForageTemplateSaved>Saved the forage spot template "{0}".</ColonyDefaults_ForageTemplateSaved>
+  <ColonyDefaults_ForageTemplateLoaded>Loaded the forage spot template "{0}".</ColonyDefaults_ForageTemplateLoaded>
+  <ColonyDefaults_ForageTemplateSkipped>{0} of its plants don't grow here and were skipped.</ColonyDefaults_ForageTemplateSkipped>
+  <ColonyDefaults_ForageTemplateRow>{0} (forage spot, {1} plants)</ColonyDefaults_ForageTemplateRow>
 
 </LanguageData>
