@@ -95,7 +95,6 @@ public static class ForageSpots
         notifySettingsChanged!.Invoke(spot, null);
     }
 
-    // How many of the template's plants grow on the spot's map.
     public static int GrowingCount(Thing spot, ForageTemplate template)
     {
         ThingFilter? grows = GrowsHere(spot);
