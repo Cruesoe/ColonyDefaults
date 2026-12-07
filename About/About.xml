@@ -3,7 +3,7 @@
   <name>Colony Defaults</name>
   <author>Cruesoe</author>
   <packageId>cruesoe.colonydefaults</packageId>
-  <modVersion IgnoreIfNoMatchingField="True">261204</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">261207</modVersion>
   <supportedVersions>
     <li>1.6</li>
     <li>1.7</li>
