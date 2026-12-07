@@ -55,6 +55,8 @@ public class ColonyDefaultsSettings : ModSettings
     public List<StorageTemplate> storageTemplates = new List<StorageTemplate>();
     public bool enableSurgeryTemplates = true;
     public List<SurgeryTemplate> surgeryTemplates = new List<SurgeryTemplate>();
+    public bool enableForageTemplates = true;
+    public List<ForageTemplate> forageTemplates = new List<ForageTemplate>();
 
     public override void ExposeData()
     {
@@ -103,6 +105,8 @@ public class ColonyDefaultsSettings : ModSettings
         Scribe_Collections.Look(ref storageTemplates, "storageTemplates", LookMode.Deep);
         Scribe_Values.Look(ref enableSurgeryTemplates, "enableSurgeryTemplates", true);
         Scribe_Collections.Look(ref surgeryTemplates, "surgeryTemplates", LookMode.Deep);
+        Scribe_Values.Look(ref enableForageTemplates, "enableForageTemplates", true);
+        Scribe_Collections.Look(ref forageTemplates, "forageTemplates", LookMode.Deep);
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -116,6 +120,8 @@ public class ColonyDefaultsSettings : ModSettings
             storageTemplates.RemoveAll(template => template == null);
             surgeryTemplates ??= new List<SurgeryTemplate>();
             surgeryTemplates.RemoveAll(template => template == null);
+            forageTemplates ??= new List<ForageTemplate>();
+            forageTemplates.RemoveAll(template => template == null);
             defaultAreas?.RemoveAll(area => area == null);
         }
     }

@@ -34,6 +34,19 @@ public static class SettingsPage
         Switch("ColonyDefaults_EnablePolicyTemplates", ref Settings.enablePolicyTemplates);
         Switch("ColonyDefaults_EnableStorageTemplates", ref Settings.enableStorageTemplates);
         Switch("ColonyDefaults_EnableSurgeryTemplates", ref Settings.enableSurgeryTemplates);
+        if (ForageSpots.Available)
+        {
+            Switch("ColonyDefaults_EnableForageTemplates", ref Settings.enableForageTemplates);
+        }
+        else
+        {
+            Rect row = listing.GetRect(Text.LineHeight);
+            listing.Gap(listing.verticalSpacing);
+            bool off = false;
+            Widgets.CheckboxLabeled(row, Texts.Get("ColonyDefaults_EnableForageTemplates"), ref off, disabled: true);
+            TooltipHandler.TipRegion(row, Texts.Get("ColonyDefaults_EnableForageTemplatesNeedsMod"));
+        }
+
         TemplateRows();
 
         viewHeight = listing.CurHeight + 12f;

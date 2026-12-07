@@ -24,9 +24,9 @@
     <li>LazyFridayStudio.UIRethemed.Schedule</li>
     <li>LazyFridayStudio.UIRethemed.Assign</li>
     <li>LazyFridayStudio.UIRethemed.InspectorTabs</li>
+    <li>I.AutomaticForaging</li>
   </loadAfter>
   <incompatibleWith>
-    <li>cruesoe.vanillauiplus</li>
     <li>defaults.1trickPwnyta</li>
     <li>experimental.defaults.1trickPwnyta</li>
     <li>erdelf.ExportAgency</li>
@@ -45,7 +45,7 @@ Bill templates
 A small button beside the paste button on every workbench's bills tab saves the bench's bills as a named template. Load a template onto any bench, in this game or a later one: build up your tailoring list once and reuse it. Loaded bills are added after the bench's own. Each bill keeps its repeat mode and counts, ingredients, quality and hit point limits, ingredient radius, skill range and where it stores its products (matched by stockpile name). Bills a bench can't make are skipped and named.
 
 Policy, storage and surgery templates
-Save apparel, food, drug and reading policies, stockpile and shelf settings, and a pawn's queued operations as named templates, and load them in this game or a later one.
+Save apparel, food, drug and reading policies, stockpile and shelf settings, and a pawn's queued operations as named templates, and load them in this game or a later one. With Automatic Foraging, forage spot settings can be saved as templates too.
 
 Every default and template button can be turned on or off on its own in the mod settings.
 
@@ -53,5 +53,5 @@ It looks great with the UI Rethemed collection, and works just as well without i
 
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
-Not compatible with Vanilla UI+, which has the same defaults, or with other defaults and template mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
+Works with Vanilla UI+, which leaves the defaults both mods have to Colony Defaults. Not compatible with other defaults and template mods (1trickPwnyta's Defaults, Export Agency, [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings).</description>
 </ModMetaData>

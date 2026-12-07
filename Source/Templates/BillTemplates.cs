@@ -127,8 +127,8 @@ public static class BillTemplates
             record.qualityRange = production.qualityRange;
             record.limitToAllowedStuff = production.limitToAllowedStuff;
             record.storeMode = production.GetStoreMode()?.defName;
-            record.storeGroup = GroupLabel(production.GetSlotGroup());
-            record.includeGroup = GroupLabel(production.GetIncludeSlotGroup());
+            record.storeGroup = SlotGroupLabels.Label(production.GetSlotGroup());
+            record.includeGroup = SlotGroupLabels.Label(production.GetIncludeSlotGroup());
         }
 
         return record;
@@ -188,7 +188,7 @@ public static class BillTemplates
         BillStoreModeDef? storeMode = record.storeMode != null ? DefDatabase<BillStoreModeDef>.GetNamedSilentFail(record.storeMode) : null;
         if (storeMode == BillStoreModeDefOf.SpecificStockpile)
         {
-            ISlotGroup? group = FindGroup(table, record.storeGroup);
+            ISlotGroup? group = SlotGroupLabels.Find(table.Map, record.storeGroup);
             if (group != null && production.recipe.WorkerCounter.CanPossiblyStore(production, group))
             {
                 production.SetStoreMode(storeMode, group);
@@ -199,34 +199,10 @@ public static class BillTemplates
             production.SetStoreMode(storeMode);
         }
 
-        ISlotGroup? include = FindGroup(table, record.includeGroup);
+        ISlotGroup? include = SlotGroupLabels.Find(table.Map, record.includeGroup);
         if (include != null)
         {
             production.SetIncludeGroup(include);
         }
-    }
-
-    private static string? GroupLabel(ISlotGroup? group)
-    {
-        return group == null ? null : SlotGroup.GetGroupLabel(group);
-    }
-
-    private static ISlotGroup? FindGroup(Building_WorkTable table, string? label)
-    {
-        if (label == null || table.Map == null)
-        {
-            return null;
-        }
-
-        foreach (SlotGroup slotGroup in table.Map.haulDestinationManager.AllGroupsListInPriorityOrder)
-        {
-            ISlotGroup group = slotGroup.StorageGroup != null ? slotGroup.StorageGroup : slotGroup;
-            if (SlotGroup.GetGroupLabel(group) == label)
-            {
-                return group;
-            }
-        }
-
-        return null;
     }
 }

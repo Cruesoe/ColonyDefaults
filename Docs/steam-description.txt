@@ -44,11 +44,12 @@ It looks great with the [url=https://steamcommunity.com/sharedfiles/filedetails/
 [*]Bills a bench can't make are skipped and named, and the load menu shows how many of each template's bills fit the bench.
 [/list]
 
-[h2]Policy, storage and surgery templates[/h2]
+[h2]Policy, storage, surgery and forage spot templates[/h2]
 [list]
 [*][b]Policies[/b]: a Templates button in the apparel, food, drug and reading policy windows saves the selected policy, and loads a template as a new policy.
 [*][b]Storage[/b]: a Storage templates button beside the copy and paste buttons of every stockpile and shelf saves its allowed items and priority, and loads a template onto everything selected.
 [*][b]Surgery[/b]: a small button beside Add bill on a pawn's operations tab saves their queued operations, and loads them onto any pawn. Body parts are matched by name, and operations a pawn can't have are skipped and named.
+[*][b]Forage spots[/b]: with Automatic Foraging, a Forage spot templates button beside a forage spot's copy and paste buttons saves its plants, repeat mode and counts, gather radius and where it stores what it gathers, and loads a template onto every selected spot. Plants that don't grow on the map are skipped, and stockpiles are matched by name.
 [*]Templates are kept between games, like bill templates.
 [/list]
 
@@ -60,8 +61,8 @@ It looks great with the [url=https://steamcommunity.com/sharedfiles/filedetails/
 [/list]
 
 [h2]Compatibility[/h2]
-Works with the UI Rethemed mods and with Better Workbench Management.
-Not compatible with Vanilla UI+, which has the same defaults built in, or with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
+Works with the UI Rethemed mods, Better Workbench Management and Automatic Foraging, and with Vanilla UI+, which leaves the defaults both mods have to Colony Defaults.
+Not compatible with other defaults and template mods: 1trickPwnyta's Defaults, Export Agency and [KV] Save Storage, Outfit, Crafting, Drug, and Operation Settings.
 Everything is saved with the mod settings, so it carries across all your games. Safe to add to or remove from an existing save.
 
 [h2]Discord[/h2]
