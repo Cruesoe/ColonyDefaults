@@ -11,6 +11,9 @@ public static class QuestRewardDefaults
     private const float ButtonWidth = 160f;
     private const float ButtonHeight = 32f;
 
+    // Set by a skin that drew its own button in this DoWindowContents call; the next DrawSaveButton consumes it.
+    public static bool DrawnBySkin;
+
     public static bool Enabled => ColonyDefaultsMod.Settings.applyQuestRewardDefaults;
 
     public static bool IsSet => ColonyDefaultsMod.Settings.defaultGoodwillRewards.Count > 0
@@ -75,6 +78,12 @@ public static class QuestRewardDefaults
 
     public static void DrawSaveButton(Rect inRect)
     {
+        if (DrawnBySkin)
+        {
+            DrawnBySkin = false;
+            return;
+        }
+
         if (!Enabled)
         {
             return;
