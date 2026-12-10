@@ -24,6 +24,7 @@
     <li>LazyFridayStudio.UIRethemed.Schedule</li>
     <li>LazyFridayStudio.UIRethemed.Assign</li>
     <li>LazyFridayStudio.UIRethemed.InspectorTabs</li>
+    <li>LazyFridayStudio.UIRethemed.Quests</li>
     <li>I.AutomaticForaging</li>
   </loadAfter>
   <incompatibleWith>

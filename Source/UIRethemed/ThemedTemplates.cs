@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using ColonyDefaults;
 using ColonyDefaults.Colony;
+using ColonyDefaults.NewGame;
 using ColonyDefaults.Templates;
 using HarmonyLib;
 using UIRethemed.Core;
@@ -11,7 +12,7 @@ using Verse;
 
 namespace ColonyDefaultsUIRethemed;
 
-// The set-as-default and template buttons on UI Rethemed windows that replace vanilla ones: Core's manage areas window and UI Rethemed - Inspector Tabs' operations list.
+// The set-as-default and template buttons on UI Rethemed windows that replace vanilla ones: Core's manage areas window, UI Rethemed - Quests' reward preferences and UI Rethemed - Inspector Tabs' operations list.
 [StaticConstructorOnStartup]
 public static class ThemedTemplates
 {
@@ -30,6 +31,13 @@ public static class ThemedTemplates
         if (footer != null)
         {
             harmony.Patch(footer, postfix: new HarmonyMethod(typeof(ThemedTemplates), nameof(AreasFooterPostfix)));
+        }
+
+        Type? rewardPrefs = AccessTools.TypeByName("UIRethemed.Quests.RewardPrefs");
+        MethodInfo? rewardDraw = rewardPrefs != null ? AccessTools.Method(rewardPrefs, "Draw", new[] { typeof(Window), typeof(Rect) }) : null;
+        if (rewardDraw != null)
+        {
+            harmony.Patch(rewardDraw, postfix: new HarmonyMethod(typeof(ThemedTemplates), nameof(RewardPrefsPostfix)));
         }
 
         Type? healthTab = AccessTools.TypeByName("UIRethemed.InspectorTabs.HealthTab");
@@ -68,6 +76,39 @@ public static class ThemedTemplates
         if (CoreWidgets.Button(button, label, null, null, true, Texts.Get("ColonyDefaults_SetAreaDefaultsTip"), GameFont.Small, null, false, true))
         {
             Failsafe.Later(() => AreaDefaults.SaveCurrent(map));
+        }
+    }
+
+    // Draw returns false when UI Rethemed - Quests failed and fell back to the vanilla window.
+    private static void RewardPrefsPostfix(Rect inRect, bool __result)
+    {
+        if (failed || !__result || !QuestRewardDefaults.Enabled)
+        {
+            return;
+        }
+
+        try
+        {
+            DrawRewardsButton(inRect);
+            QuestRewardDefaults.DrawnBySkin = true;
+        }
+        catch (Exception ex)
+        {
+            Fail(ex);
+        }
+    }
+
+    // Right end of Quests' footer row, which is inset 6 from the window and centers its Close button.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void DrawRewardsButton(Rect inRect)
+    {
+        Rect inner = inRect.ContractedBy(6f);
+        string label = Texts.Get("ColonyDefaults_SetAsDefault");
+        float width = CoreWidgets.ButtonWidth(label, false);
+        Rect button = new Rect(inner.xMax - width, inner.yMax - 34f, width, 34f);
+        if (CoreWidgets.Button(button, label, null, Theme.HighlightGray, true, Texts.Get("ColonyDefaults_SetQuestRewardDefaultsTip"), GameFont.Small, null, false, true))
+        {
+            Failsafe.Later(QuestRewardDefaults.SaveCurrent);
         }
     }
 
