@@ -26,6 +26,7 @@
     <li>LazyFridayStudio.UIRethemed.InspectorTabs</li>
     <li>LazyFridayStudio.UIRethemed.Quests</li>
     <li>I.AutomaticForaging</li>
+    <li>ferny.Worldbuilder</li>
   </loadAfter>
   <incompatibleWith>
     <li>defaults.1trickPwnyta</li>
