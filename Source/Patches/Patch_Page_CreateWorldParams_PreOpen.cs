@@ -13,6 +13,7 @@ public static class Patch_Page_CreateWorldParams_PreOpen
 {
     public static void Prefix(bool ___initialized, ref bool __state)
     {
+        WorldbuilderGeneration.Clear();
         __state = !___initialized;
     }
 
